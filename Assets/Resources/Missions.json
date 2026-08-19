@@ -1,0 +1,813 @@
+{
+  "missions": [
+    {
+      "id": "coins_001",
+      "title": "Collect 10 coins",
+      "metric": "CollectCoins",
+      "target": 10,
+      "reward": 25,
+      "difficulty": 1
+    },
+    {
+      "id": "coins_002",
+      "title": "Collect 15 coins",
+      "metric": "CollectCoins",
+      "target": 15,
+      "reward": 30,
+      "difficulty": 1
+    },
+    {
+      "id": "coins_003",
+      "title": "Collect 20 coins",
+      "metric": "CollectCoins",
+      "target": 20,
+      "reward": 35,
+      "difficulty": 1
+    },
+    {
+      "id": "coins_004",
+      "title": "Collect 25 coins",
+      "metric": "CollectCoins",
+      "target": 25,
+      "reward": 40,
+      "difficulty": 1
+    },
+    {
+      "id": "coins_005",
+      "title": "Collect 30 coins",
+      "metric": "CollectCoins",
+      "target": 30,
+      "reward": 60,
+      "difficulty": 2
+    },
+    {
+      "id": "coins_006",
+      "title": "Collect 40 coins",
+      "metric": "CollectCoins",
+      "target": 40,
+      "reward": 70,
+      "difficulty": 2
+    },
+    {
+      "id": "coins_007",
+      "title": "Collect 50 coins",
+      "metric": "CollectCoins",
+      "target": 50,
+      "reward": 80,
+      "difficulty": 2
+    },
+    {
+      "id": "coins_008",
+      "title": "Collect 60 coins",
+      "metric": "CollectCoins",
+      "target": 60,
+      "reward": 90,
+      "difficulty": 2
+    },
+    {
+      "id": "coins_009",
+      "title": "Collect 75 coins",
+      "metric": "CollectCoins",
+      "target": 75,
+      "reward": 120,
+      "difficulty": 3
+    },
+    {
+      "id": "coins_010",
+      "title": "Collect 90 coins",
+      "metric": "CollectCoins",
+      "target": 90,
+      "reward": 140,
+      "difficulty": 3
+    },
+    {
+      "id": "coins_011",
+      "title": "Collect 110 coins",
+      "metric": "CollectCoins",
+      "target": 110,
+      "reward": 165,
+      "difficulty": 3
+    },
+    {
+      "id": "coins_012",
+      "title": "Collect 130 coins",
+      "metric": "CollectCoins",
+      "target": 130,
+      "reward": 190,
+      "difficulty": 3
+    },
+    {
+      "id": "coins_013",
+      "title": "Collect 150 coins",
+      "metric": "CollectCoins",
+      "target": 150,
+      "reward": 230,
+      "difficulty": 4
+    },
+    {
+      "id": "coins_014",
+      "title": "Collect 180 coins",
+      "metric": "CollectCoins",
+      "target": 180,
+      "reward": 260,
+      "difficulty": 4
+    },
+    {
+      "id": "coins_015",
+      "title": "Collect 220 coins",
+      "metric": "CollectCoins",
+      "target": 220,
+      "reward": 300,
+      "difficulty": 4
+    },
+    {
+      "id": "coins_016",
+      "title": "Collect 260 coins",
+      "metric": "CollectCoins",
+      "target": 260,
+      "reward": 350,
+      "difficulty": 4
+    },
+    {
+      "id": "coins_017",
+      "title": "Collect 300 coins",
+      "metric": "CollectCoins",
+      "target": 300,
+      "reward": 425,
+      "difficulty": 5
+    },
+    {
+      "id": "coins_018",
+      "title": "Collect 400 coins",
+      "metric": "CollectCoins",
+      "target": 400,
+      "reward": 525,
+      "difficulty": 5
+    },
+    {
+      "id": "coins_019",
+      "title": "Collect 500 coins",
+      "metric": "CollectCoins",
+      "target": 500,
+      "reward": 650,
+      "difficulty": 5
+    },
+    {
+      "id": "coins_020",
+      "title": "Collect 650 coins",
+      "metric": "CollectCoins",
+      "target": 650,
+      "reward": 800,
+      "difficulty": 5
+    },
+    {
+      "id": "apples_001",
+      "title": "Collect 1 apple",
+      "metric": "CollectApples",
+      "target": 1,
+      "reward": 25,
+      "difficulty": 1
+    },
+    {
+      "id": "apples_002",
+      "title": "Collect 2 apples",
+      "metric": "CollectApples",
+      "target": 2,
+      "reward": 45,
+      "difficulty": 1
+    },
+    {
+      "id": "apples_003",
+      "title": "Collect 3 apples",
+      "metric": "CollectApples",
+      "target": 3,
+      "reward": 70,
+      "difficulty": 2
+    },
+    {
+      "id": "apples_004",
+      "title": "Collect 4 apples",
+      "metric": "CollectApples",
+      "target": 4,
+      "reward": 90,
+      "difficulty": 2
+    },
+    {
+      "id": "apples_005",
+      "title": "Collect 5 apples",
+      "metric": "CollectApples",
+      "target": 5,
+      "reward": 125,
+      "difficulty": 3
+    },
+    {
+      "id": "apples_006",
+      "title": "Collect 6 apples",
+      "metric": "CollectApples",
+      "target": 6,
+      "reward": 150,
+      "difficulty": 3
+    },
+    {
+      "id": "apples_007",
+      "title": "Collect 8 apples",
+      "metric": "CollectApples",
+      "target": 8,
+      "reward": 220,
+      "difficulty": 4
+    },
+    {
+      "id": "apples_008",
+      "title": "Collect 10 apples",
+      "metric": "CollectApples",
+      "target": 10,
+      "reward": 280,
+      "difficulty": 4
+    },
+    {
+      "id": "apples_009",
+      "title": "Collect 12 apples",
+      "metric": "CollectApples",
+      "target": 12,
+      "reward": 380,
+      "difficulty": 5
+    },
+    {
+      "id": "apples_010",
+      "title": "Collect 15 apples",
+      "metric": "CollectApples",
+      "target": 15,
+      "reward": 500,
+      "difficulty": 5
+    },
+    {
+      "id": "score_001",
+      "title": "Score 7,200 points in one run",
+      "metric": "EarnScore",
+      "target": 7200,
+      "reward": 25,
+      "difficulty": 1
+    },
+    {
+      "id": "score_002",
+      "title": "Score 12,000 points in one run",
+      "metric": "EarnScore",
+      "target": 12000,
+      "reward": 35,
+      "difficulty": 1
+    },
+    {
+      "id": "score_003",
+      "title": "Score 19,200 points in one run",
+      "metric": "EarnScore",
+      "target": 19200,
+      "reward": 45,
+      "difficulty": 1
+    },
+    {
+      "id": "score_004",
+      "title": "Score 28,800 points in one run",
+      "metric": "EarnScore",
+      "target": 28800,
+      "reward": 60,
+      "difficulty": 1
+    },
+    {
+      "id": "score_005",
+      "title": "Score 38,400 points in one run",
+      "metric": "EarnScore",
+      "target": 38400,
+      "reward": 80,
+      "difficulty": 2
+    },
+    {
+      "id": "score_006",
+      "title": "Score 48,000 points in one run",
+      "metric": "EarnScore",
+      "target": 48000,
+      "reward": 95,
+      "difficulty": 2
+    },
+    {
+      "id": "score_007",
+      "title": "Score 60,000 points in one run",
+      "metric": "EarnScore",
+      "target": 60000,
+      "reward": 110,
+      "difficulty": 2
+    },
+    {
+      "id": "score_008",
+      "title": "Score 72,000 points in one run",
+      "metric": "EarnScore",
+      "target": 72000,
+      "reward": 130,
+      "difficulty": 2
+    },
+    {
+      "id": "score_009",
+      "title": "Score 86,400 points in one run",
+      "metric": "EarnScore",
+      "target": 86400,
+      "reward": 155,
+      "difficulty": 3
+    },
+    {
+      "id": "score_010",
+      "title": "Score 105,600 points in one run",
+      "metric": "EarnScore",
+      "target": 105600,
+      "reward": 180,
+      "difficulty": 3
+    },
+    {
+      "id": "score_011",
+      "title": "Score 124,800 points in one run",
+      "metric": "EarnScore",
+      "target": 124800,
+      "reward": 205,
+      "difficulty": 3
+    },
+    {
+      "id": "score_012",
+      "title": "Score 144,000 points in one run",
+      "metric": "EarnScore",
+      "target": 144000,
+      "reward": 230,
+      "difficulty": 3
+    },
+    {
+      "id": "score_013",
+      "title": "Score 168,000 points in one run",
+      "metric": "EarnScore",
+      "target": 168000,
+      "reward": 270,
+      "difficulty": 4
+    },
+    {
+      "id": "score_014",
+      "title": "Score 192,000 points in one run",
+      "metric": "EarnScore",
+      "target": 192000,
+      "reward": 310,
+      "difficulty": 4
+    },
+    {
+      "id": "score_015",
+      "title": "Score 240,000 points in one run",
+      "metric": "EarnScore",
+      "target": 240000,
+      "reward": 370,
+      "difficulty": 4
+    },
+    {
+      "id": "score_016",
+      "title": "Score 288,000 points in one run",
+      "metric": "EarnScore",
+      "target": 288000,
+      "reward": 430,
+      "difficulty": 4
+    },
+    {
+      "id": "score_017",
+      "title": "Score 360,000 points in one run",
+      "metric": "EarnScore",
+      "target": 360000,
+      "reward": 525,
+      "difficulty": 5
+    },
+    {
+      "id": "score_018",
+      "title": "Score 432,000 points in one run",
+      "metric": "EarnScore",
+      "target": 432000,
+      "reward": 625,
+      "difficulty": 5
+    },
+    {
+      "id": "score_019",
+      "title": "Score 576,000 points in one run",
+      "metric": "EarnScore",
+      "target": 576000,
+      "reward": 775,
+      "difficulty": 5
+    },
+    {
+      "id": "score_020",
+      "title": "Score 720,000 points in one run",
+      "metric": "EarnScore",
+      "target": 720000,
+      "reward": 950,
+      "difficulty": 5
+    },
+    {
+      "id": "time_001",
+      "title": "Run for 20 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 20,
+      "reward": 25,
+      "difficulty": 1
+    },
+    {
+      "id": "time_002",
+      "title": "Run for 30 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 30,
+      "reward": 35,
+      "difficulty": 1
+    },
+    {
+      "id": "time_003",
+      "title": "Run for 45 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 45,
+      "reward": 50,
+      "difficulty": 1
+    },
+    {
+      "id": "time_004",
+      "title": "Run for 60 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 60,
+      "reward": 75,
+      "difficulty": 2
+    },
+    {
+      "id": "time_005",
+      "title": "Run for 90 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 90,
+      "reward": 100,
+      "difficulty": 2
+    },
+    {
+      "id": "time_006",
+      "title": "Run for 120 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 120,
+      "reward": 130,
+      "difficulty": 2
+    },
+    {
+      "id": "time_007",
+      "title": "Run for 150 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 150,
+      "reward": 165,
+      "difficulty": 3
+    },
+    {
+      "id": "time_008",
+      "title": "Run for 180 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 180,
+      "reward": 195,
+      "difficulty": 3
+    },
+    {
+      "id": "time_009",
+      "title": "Run for 240 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 240,
+      "reward": 240,
+      "difficulty": 3
+    },
+    {
+      "id": "time_010",
+      "title": "Run for 300 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 300,
+      "reward": 300,
+      "difficulty": 4
+    },
+    {
+      "id": "time_011",
+      "title": "Run for 420 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 420,
+      "reward": 380,
+      "difficulty": 4
+    },
+    {
+      "id": "time_012",
+      "title": "Run for 600 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 600,
+      "reward": 500,
+      "difficulty": 4
+    },
+    {
+      "id": "time_013",
+      "title": "Run for 900 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 900,
+      "reward": 700,
+      "difficulty": 5
+    },
+    {
+      "id": "time_014",
+      "title": "Run for 1200 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 1200,
+      "reward": 900,
+      "difficulty": 5
+    },
+    {
+      "id": "time_015",
+      "title": "Run for 1800 total seconds",
+      "metric": "SurviveSeconds",
+      "target": 1800,
+      "reward": 1200,
+      "difficulty": 5
+    },
+    {
+      "id": "lanes_001",
+      "title": "Change lanes 10 times",
+      "metric": "ChangeLanes",
+      "target": 10,
+      "reward": 25,
+      "difficulty": 1
+    },
+    {
+      "id": "lanes_002",
+      "title": "Change lanes 20 times",
+      "metric": "ChangeLanes",
+      "target": 20,
+      "reward": 35,
+      "difficulty": 1
+    },
+    {
+      "id": "lanes_003",
+      "title": "Change lanes 30 times",
+      "metric": "ChangeLanes",
+      "target": 30,
+      "reward": 45,
+      "difficulty": 1
+    },
+    {
+      "id": "lanes_004",
+      "title": "Change lanes 50 times",
+      "metric": "ChangeLanes",
+      "target": 50,
+      "reward": 70,
+      "difficulty": 2
+    },
+    {
+      "id": "lanes_005",
+      "title": "Change lanes 75 times",
+      "metric": "ChangeLanes",
+      "target": 75,
+      "reward": 95,
+      "difficulty": 2
+    },
+    {
+      "id": "lanes_006",
+      "title": "Change lanes 100 times",
+      "metric": "ChangeLanes",
+      "target": 100,
+      "reward": 120,
+      "difficulty": 2
+    },
+    {
+      "id": "lanes_007",
+      "title": "Change lanes 150 times",
+      "metric": "ChangeLanes",
+      "target": 150,
+      "reward": 160,
+      "difficulty": 3
+    },
+    {
+      "id": "lanes_008",
+      "title": "Change lanes 200 times",
+      "metric": "ChangeLanes",
+      "target": 200,
+      "reward": 200,
+      "difficulty": 3
+    },
+    {
+      "id": "lanes_009",
+      "title": "Change lanes 250 times",
+      "metric": "ChangeLanes",
+      "target": 250,
+      "reward": 240,
+      "difficulty": 3
+    },
+    {
+      "id": "lanes_010",
+      "title": "Change lanes 350 times",
+      "metric": "ChangeLanes",
+      "target": 350,
+      "reward": 310,
+      "difficulty": 4
+    },
+    {
+      "id": "lanes_011",
+      "title": "Change lanes 500 times",
+      "metric": "ChangeLanes",
+      "target": 500,
+      "reward": 400,
+      "difficulty": 4
+    },
+    {
+      "id": "lanes_012",
+      "title": "Change lanes 700 times",
+      "metric": "ChangeLanes",
+      "target": 700,
+      "reward": 525,
+      "difficulty": 4
+    },
+    {
+      "id": "lanes_013",
+      "title": "Change lanes 900 times",
+      "metric": "ChangeLanes",
+      "target": 900,
+      "reward": 700,
+      "difficulty": 5
+    },
+    {
+      "id": "lanes_014",
+      "title": "Change lanes 1200 times",
+      "metric": "ChangeLanes",
+      "target": 1200,
+      "reward": 900,
+      "difficulty": 5
+    },
+    {
+      "id": "lanes_015",
+      "title": "Change lanes 1600 times",
+      "metric": "ChangeLanes",
+      "target": 1600,
+      "reward": 1150,
+      "difficulty": 5
+    },
+    {
+      "id": "jump_001",
+      "title": "Jump 5 times",
+      "metric": "Jump",
+      "target": 5,
+      "reward": 25,
+      "difficulty": 1
+    },
+    {
+      "id": "jump_002",
+      "title": "Jump 10 times",
+      "metric": "Jump",
+      "target": 10,
+      "reward": 40,
+      "difficulty": 1
+    },
+    {
+      "id": "jump_003",
+      "title": "Jump 20 times",
+      "metric": "Jump",
+      "target": 20,
+      "reward": 70,
+      "difficulty": 2
+    },
+    {
+      "id": "jump_004",
+      "title": "Jump 30 times",
+      "metric": "Jump",
+      "target": 30,
+      "reward": 95,
+      "difficulty": 2
+    },
+    {
+      "id": "jump_005",
+      "title": "Jump 50 times",
+      "metric": "Jump",
+      "target": 50,
+      "reward": 150,
+      "difficulty": 3
+    },
+    {
+      "id": "jump_006",
+      "title": "Jump 75 times",
+      "metric": "Jump",
+      "target": 75,
+      "reward": 200,
+      "difficulty": 3
+    },
+    {
+      "id": "jump_007",
+      "title": "Jump 100 times",
+      "metric": "Jump",
+      "target": 100,
+      "reward": 300,
+      "difficulty": 4
+    },
+    {
+      "id": "jump_008",
+      "title": "Jump 150 times",
+      "metric": "Jump",
+      "target": 150,
+      "reward": 400,
+      "difficulty": 4
+    },
+    {
+      "id": "jump_009",
+      "title": "Jump 200 times",
+      "metric": "Jump",
+      "target": 200,
+      "reward": 600,
+      "difficulty": 5
+    },
+    {
+      "id": "jump_010",
+      "title": "Jump 300 times",
+      "metric": "Jump",
+      "target": 300,
+      "reward": 825,
+      "difficulty": 5
+    },
+    {
+      "id": "slide_001",
+      "title": "Slide 5 times",
+      "metric": "Slide",
+      "target": 5,
+      "reward": 25,
+      "difficulty": 1
+    },
+    {
+      "id": "slide_002",
+      "title": "Slide 10 times",
+      "metric": "Slide",
+      "target": 10,
+      "reward": 40,
+      "difficulty": 1
+    },
+    {
+      "id": "slide_003",
+      "title": "Slide 20 times",
+      "metric": "Slide",
+      "target": 20,
+      "reward": 70,
+      "difficulty": 2
+    },
+    {
+      "id": "slide_004",
+      "title": "Slide 30 times",
+      "metric": "Slide",
+      "target": 30,
+      "reward": 95,
+      "difficulty": 2
+    },
+    {
+      "id": "slide_005",
+      "title": "Slide 50 times",
+      "metric": "Slide",
+      "target": 50,
+      "reward": 150,
+      "difficulty": 3
+    },
+    {
+      "id": "slide_006",
+      "title": "Slide 75 times",
+      "metric": "Slide",
+      "target": 75,
+      "reward": 200,
+      "difficulty": 3
+    },
+    {
+      "id": "slide_007",
+      "title": "Slide 100 times",
+      "metric": "Slide",
+      "target": 100,
+      "reward": 300,
+      "difficulty": 4
+    },
+    {
+      "id": "slide_008",
+      "title": "Slide 150 times",
+      "metric": "Slide",
+      "target": 150,
+      "reward": 400,
+      "difficulty": 4
+    },
+    {
+      "id": "slide_009",
+      "title": "Slide 200 times",
+      "metric": "Slide",
+      "target": 200,
+      "reward": 600,
+      "difficulty": 5
+    },
+    {
+      "id": "slide_010",
+      "title": "Slide 300 times",
+      "metric": "Slide",
+      "target": 300,
+      "reward": 825,
+      "difficulty": 5
+    },
+    {
+      "id": "daily_login",
+      "title": "Daily Login",
+      "metric": "DailyLogin",
+      "target": 1,
+      "reward": 1,
+      "difficulty": 1,
+      "rewardType": "MagicRune"
+    }
+  ]
+}

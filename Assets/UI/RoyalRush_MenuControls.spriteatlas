@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: RoyalRush_MenuControls
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 47
+      m_TextureCompression: 1
+      m_CompressionQuality: 75
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 21300000, guid: b7dc88fa3c4a4d3c8ed2c33fca9f01d2, type: 3}
+    - {fileID: 21300000, guid: d9720a9e6cc343b88f83854938a77714, type: 3}
+    - {fileID: 21300000, guid: d046dad9f55841a7a50a286b1f8439f5, type: 3}
+    - {fileID: 21300000, guid: 1a37092ef378ba84caf1829fa84425ce, type: 3}
+    - {fileID: 21300000, guid: f617dfc791324c008425f76a345eace7, type: 3}
+    - {fileID: 21300000, guid: 8abcbd97a2160b34883bb01702a7d2bd, type: 3}
+    - {fileID: 21300000, guid: b0694add4d989be42a10521dd99ffda8, type: 3}
+    - {fileID: 21300000, guid: f8c1e2c881d48b24bb09a40f5c0635f6, type: 3}
+    - {fileID: 21300000, guid: 063874304833d704fac22aef164798b6, type: 3}
+    - {fileID: 21300000, guid: 5f96317c98a7c3a4696f778a78f260c3, type: 3}
+    - {fileID: 21300000, guid: 1c2f87c72f7f54347a3d4ac4a9066e98, type: 3}
+    - {fileID: 21300000, guid: 3e780516a4b3b634ba0a13ee550f47ad, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys: []
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites: []
+  m_PackedSpriteNamesToIndex: []
+  m_RenderDataMap: {}
+  m_Tag: RoyalRush_MenuControls
+  m_IsVariant: 0
+  m_Guid: 00000000000000000000000000000000

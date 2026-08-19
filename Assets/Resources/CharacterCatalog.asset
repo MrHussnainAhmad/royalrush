@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72fab0113aeb45af8e8c10e3e5a5736d, type: 3}
+  m_Name: CharacterCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterCatalog
+  characters:
+  - id: cc_male
+    displayName: Devil
+    model: {fileID: 919132149155446097, guid: 0048d76a5e4eacf41a9c38b1fd06e630, type: 3}
+    price: 570
+    purchaseCurrency: 1
+    idleAnimation: {fileID: 7400000, guid: 07e1ba668dda6e34796e29bc40faa4a9, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: city_dweller_1
+    displayName: Dweller
+    model: {fileID: 919132149155446097, guid: f70ae38d17f57db41a4f926aaa0112d7, type: 3}
+    price: 8100
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: c58630b91dfa68d41b8152da4df1b4fb, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_abe
+    displayName: Abe
+    model: {fileID: 919132149155446097, guid: 3dbcef09a8ca84e48903c295d0d6439b, type: 3}
+    price: 70
+    purchaseCurrency: 1
+    idleAnimation: {fileID: 7400000, guid: c58630b91dfa68d41b8152da4df1b4fb, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: medieval_king
+    displayName: Medieval King
+    model: {fileID: 919132149155446097, guid: b47d064ee769cdb48b05cb5a4e2b94bb, type: 3}
+    price: 6700
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: c58630b91dfa68d41b8152da4df1b4fb, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_brady
+    displayName: Brady
+    model: {fileID: 919132149155446097, guid: 452a3d1f8e4c61c4580f18e6bbc43f76, type: 3}
+    price: 36000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: c58630b91dfa68d41b8152da4df1b4fb, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: peasant_1
+    displayName: Butucher
+    model: {fileID: 919132149155446097, guid: f3b6a02b095ed8649b31e14b4f0e5a17, type: 3}
+    price: 8900
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 07e1ba668dda6e34796e29bc40faa4a9, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_guard
+    displayName: Guard
+    model: {fileID: 919132149155446097, guid: f56ff6d1ba5eb7c4290fba1869fc068d, type: 3}
+    price: 91000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 66dc55eb525be20498891ea324bc3b6c, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: peasant_2
+    displayName: Ria
+    model: {fileID: 919132149155446097, guid: 6b7bbd96468eb304aa1084a4de57fbd9, type: 3}
+    price: 3500
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: f1495bc231fc63c4fbbcce0a068fe0f4, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_hunter
+    displayName: Hunter
+    model: {fileID: 919132149155446097, guid: db9c8f1920b8fb948a976f09890653a6, type: 3}
+    price: 52000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 66dc55eb525be20498891ea324bc3b6c, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: queen
+    displayName: Queen
+    model: {fileID: 919132149155446097, guid: 09720f37bbed2cd44a7dbf80205f28a9, type: 3}
+    price: 5800
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: f1495bc231fc63c4fbbcce0a068fe0f4, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_jackie
+    displayName: Jackie
+    model: {fileID: 919132149155446097, guid: 92784ad7707f2e24a86dc29ce5779be4, type: 3}
+    price: 27500
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: f1495bc231fc63c4fbbcce0a068fe0f4, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: rich_citizen_3
+    displayName: Rich_citizen_3
+    model: {fileID: 919132149155446097, guid: bc9d90237ec5c8a42a6c756b91964135, type: 3}
+    price: 7400
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: c58630b91dfa68d41b8152da4df1b4fb, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_jen
+    displayName: Jen
+    model: {fileID: 919132149155446097, guid: 26edabc82fda1274cb194b6b290b72d2, type: 3}
+    price: 12000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: f1495bc231fc63c4fbbcce0a068fe0f4, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_knight
+    displayName: Knight
+    model: {fileID: 919132149155446097, guid: 2e23ca07506d5624ea656441bd993a33, type: 3}
+    price: 68000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 95b9953ea73257d4ab542b797723f28d, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_michelle
+    displayName: Michelle
+    model: {fileID: 919132149155446097, guid: 76880f49fa50ab34ead4ae5827e8637e, type: 3}
+    price: 22000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: f1495bc231fc63c4fbbcce0a068fe0f4, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_morak
+    displayName: Morak
+    model: {fileID: 919132149155446097, guid: 1ee7d479afc90d743b0a89442a483ad7, type: 3}
+    price: 99000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 95b9953ea73257d4ab542b797723f28d, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_ninja
+    displayName: Ninja
+    model: {fileID: 919132149155446097, guid: 85122e5dbddfdb24f8c912fd2ba0d54d, type: 3}
+    price: 45000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 747541a41d186534bb941b1feb32ddb5, type: 2}
+    rotationOffset: {x: 0, y: 60, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_noface
+    displayName: Noface
+    model: {fileID: 919132149155446097, guid: 5970e3f47b25d2341927d424f3fe8adc, type: 3}
+    price: 83000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 95b9953ea73257d4ab542b797723f28d, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_ortiz
+    displayName: Ortiz
+    model: {fileID: 919132149155446097, guid: 5cf2061f583ec8948b7233db08c0aab5, type: 3}
+    price: 30000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 07e1ba668dda6e34796e29bc40faa4a9, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_pete
+    displayName: Pete
+    model: {fileID: 919132149155446097, guid: 0a50401749849f948b15485e0bf9b16d, type: 3}
+    price: 61000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: c58630b91dfa68d41b8152da4df1b4fb, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_prince
+    displayName: Prince
+    model: {fileID: 919132149155446097, guid: f80632ddc0159de45924eaa920586e32, type: 3}
+    price: 87000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 95b9953ea73257d4ab542b797723f28d, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_ruby
+    displayName: Ruby
+    model: {fileID: 919132149155446097, guid: 141c2b917852e6e43bd5ccf99037940d, type: 3}
+    price: 16500
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: f1495bc231fc63c4fbbcce0a068fe0f4, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  - id: runner_timmy
+    displayName: Young Timmy
+    model: {fileID: 919132149155446097, guid: e83e8faa0e5cd7e46a0cb00b306494d1, type: 3}
+    price: 57000
+    purchaseCurrency: 0
+    idleAnimation: {fileID: 7400000, guid: 66dc55eb525be20498891ea324bc3b6c, type: 2}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    scaleMultiplier: 1
+    groundOffset: 0
+  models:
+  - {fileID: 919132149155446097, guid: 0048d76a5e4eacf41a9c38b1fd06e630, type: 3}
+  - {fileID: 919132149155446097, guid: f70ae38d17f57db41a4f926aaa0112d7, type: 3}
+  - {fileID: 919132149155446097, guid: 3dbcef09a8ca84e48903c295d0d6439b, type: 3}
+  - {fileID: 919132149155446097, guid: b47d064ee769cdb48b05cb5a4e2b94bb, type: 3}
+  - {fileID: 919132149155446097, guid: 452a3d1f8e4c61c4580f18e6bbc43f76, type: 3}
+  - {fileID: 919132149155446097, guid: f3b6a02b095ed8649b31e14b4f0e5a17, type: 3}
+  - {fileID: 919132149155446097, guid: f56ff6d1ba5eb7c4290fba1869fc068d, type: 3}
+  - {fileID: 919132149155446097, guid: 6b7bbd96468eb304aa1084a4de57fbd9, type: 3}
+  - {fileID: 919132149155446097, guid: db9c8f1920b8fb948a976f09890653a6, type: 3}
+  - {fileID: 919132149155446097, guid: 09720f37bbed2cd44a7dbf80205f28a9, type: 3}
+  - {fileID: 919132149155446097, guid: 92784ad7707f2e24a86dc29ce5779be4, type: 3}
+  - {fileID: 919132149155446097, guid: bc9d90237ec5c8a42a6c756b91964135, type: 3}
+  - {fileID: 919132149155446097, guid: 26edabc82fda1274cb194b6b290b72d2, type: 3}
+  - {fileID: 919132149155446097, guid: 2e23ca07506d5624ea656441bd993a33, type: 3}
+  - {fileID: 919132149155446097, guid: 76880f49fa50ab34ead4ae5827e8637e, type: 3}
+  - {fileID: 919132149155446097, guid: 1ee7d479afc90d743b0a89442a483ad7, type: 3}
+  - {fileID: 919132149155446097, guid: 85122e5dbddfdb24f8c912fd2ba0d54d, type: 3}
+  - {fileID: 919132149155446097, guid: 5970e3f47b25d2341927d424f3fe8adc, type: 3}
+  - {fileID: 919132149155446097, guid: 5cf2061f583ec8948b7233db08c0aab5, type: 3}
+  - {fileID: 919132149155446097, guid: 0a50401749849f948b15485e0bf9b16d, type: 3}
+  - {fileID: 919132149155446097, guid: f80632ddc0159de45924eaa920586e32, type: 3}
+  - {fileID: 919132149155446097, guid: 141c2b917852e6e43bd5ccf99037940d, type: 3}
+  - {fileID: 919132149155446097, guid: e83e8faa0e5cd7e46a0cb00b306494d1, type: 3}
+  buttonSprite: {fileID: 21300000, guid: b0694add4d989be42a10521dd99ffda8, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: 21699916c9354c3b8f554fbf1a03bdfe, type: 3}
+  disableEmbeddedCameras: 1
+  disableEmbeddedLights: 1
+  disableEmbeddedColliders: 1
+  disableEmbeddedRigidbodyPhysics: 1
+  disableLegacyAnimationComponents: 1
+  animatorApplyRootMotion: 0
+  animatorCullingMode: 0
+  animatorUpdateMode: 2
+  animatorPlaybackSpeed: 1

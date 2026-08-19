@@ -1,0 +1,74 @@
+{
+  "asset": "Royal Rush Magic Rune",
+  "fbx_path": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\MagicRune.fbx",
+  "blend_path": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\MagicRune.blend",
+  "fbx_reimport_blend": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\_MagicRune_FBX_Verification.blend",
+  "fbx_reimport_success": true,
+  "mesh_object_count": 6,
+  "empty_count": 1,
+  "triangle_count": 9096,
+  "material_count": 6,
+  "materials": [
+    "MR_ArcaneEnergy",
+    "MR_Crystal",
+    "MR_CyanGem",
+    "MR_InnerArcaneGlow",
+    "MR_RoyalGold",
+    "MR_RuneEmission"
+  ],
+  "emissive_materials_present": true,
+  "emissive_materials": [
+    "MR_ArcaneEnergy",
+    "MR_Crystal",
+    "MR_CyanGem",
+    "MR_InnerArcaneGlow",
+    "MR_RuneEmission"
+  ],
+  "all_meshes_have_uvs": true,
+  "all_meshes_are_3d": true,
+  "textures": {
+    "MagicRune_BaseColor.png": {
+      "exists": true,
+      "resolution": [
+        2048,
+        2048
+      ],
+      "bytes": 2126161
+    },
+    "MagicRune_Roughness.png": {
+      "exists": true,
+      "resolution": [
+        2048,
+        2048
+      ],
+      "bytes": 995017
+    },
+    "MagicRune_Normal.png": {
+      "exists": true,
+      "resolution": [
+        2048,
+        2048
+      ],
+      "bytes": 350148
+    }
+  },
+  "inspection_preview": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\MagicRune_Preview.png",
+  "reimport_preview": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\_MagicRune_FBX_Verification.png",
+  "fbx_bytes": 1690572,
+  "blend_bytes": 3759334,
+  "qc_views": {
+    "front": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\_QC_front.png",
+    "side": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\_QC_side.png",
+    "three_quarter": "D:\\hussnain\\RoyalRush\\Assets\\MagicRune\\_QC_three_quarter.png"
+  },
+  "front_side_three_quarter_checked": true,
+  "reimported_material_emission_strengths": {
+    "MR_ArcaneEnergy": 6.0,
+    "MR_Crystal": 0.550000011920929,
+    "MR_CyanGem": 1.5499999523162842,
+    "MR_InnerArcaneGlow": 3.799999952316284,
+    "MR_RoyalGold": 0.0,
+    "MR_RuneEmission": 8.0
+  },
+  "reimported_emission_node_data_present": true
+}
