@@ -14,7 +14,7 @@ public static class AchievementMenuSceneInstaller
     const string PanelFontPath =
         "Assets/Fonts/Cinzel-VariableFont_wght SDF.asset";
     const string UpgradeKey = "RoyalRush.AchievementsMenuVersion";
-    const int CurrentVersion = 5;
+    const int CurrentVersion = 6;
 
     [DidReloadScripts]
     static void OnScriptsReloaded()

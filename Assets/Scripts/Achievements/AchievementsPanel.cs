@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public sealed class AchievementsPanel : MonoBehaviour
 {
-    const int CurrentLayoutVersion = 4;
+    const int CurrentLayoutVersion = 5;
 
     [Serializable]
     sealed class AchievementCard
@@ -34,6 +34,8 @@ public sealed class AchievementsPanel : MonoBehaviour
     [SerializeField] TMP_Text summaryText;
     [SerializeField] ScrollRect scrollRect;
     [SerializeField] AchievementCard[] cards = Array.Empty<AchievementCard>();
+    [SerializeField] GameObject completedSectionHeader;
+    [SerializeField] GameObject[] tierSectionHeaders = Array.Empty<GameObject>();
     [SerializeField] Button backButton;
     [SerializeField] int layoutVersion;
 
@@ -43,7 +45,7 @@ public sealed class AchievementsPanel : MonoBehaviour
     bool buttonBound;
 
     public bool IsVisible => gameObject.activeSelf;
-    public bool HasCurrentLayout => HasCompleteLayout();
+    public bool HasCurrentLayout => IsLayoutComplete();
 
     public static AchievementsPanel Create(Transform parent,
         TMP_Text textTemplate, TMP_FontAsset readableFont,
@@ -83,7 +85,7 @@ public sealed class AchievementsPanel : MonoBehaviour
         panel.panelFont = readableFont != null
             ? readableFont
             : textTemplate != null ? textTemplate.font : null;
-        if (!panel.HasCompleteLayout()) panel.Build();
+        if (!panel.IsLayoutComplete()) panel.Build();
         panel.ApplyPanelFont();
         root.SetActive(false);
         return panel;
@@ -170,13 +172,18 @@ public sealed class AchievementsPanel : MonoBehaviour
         RectTransform content = CreateScrollArea();
         var definitions = AchievementSystem.Definitions;
         cards = new AchievementCard[definitions.Count];
+        completedSectionHeader = CreateSectionHeader(content,
+            "COMPLETED ACHIEVEMENTS", GoldColor);
+        completedSectionHeader.SetActive(false);
+        tierSectionHeaders = new GameObject[3];
         AchievementTier? previousTier = null;
         for (int i = 0; i < definitions.Count; i++)
         {
             AchievementDefinition definition = definitions[i];
             if (previousTier != definition.Tier)
             {
-                CreateSectionHeader(content, definition.Tier);
+                tierSectionHeaders[(int)definition.Tier] =
+                    CreateSectionHeader(content, definition.Tier);
                 previousTier = definition.Tier;
             }
             cards[i] = CreateCard(content, i);
@@ -239,21 +246,37 @@ public sealed class AchievementsPanel : MonoBehaviour
         return content;
     }
 
-    void CreateSectionHeader(Transform parent, AchievementTier tier)
+    GameObject CreateSectionHeader(Transform parent, AchievementTier tier)
     {
-        GameObject header = CreateImageObject(tier + "Section", parent,
-            tier == AchievementTier.Hard
-                ? new Color(0.25f, 0.05f, 0.05f, 0.95f)
-                : new Color(0.08f, 0.08f, 0.1f, 0.95f));
+        bool hard = tier == AchievementTier.Hard;
+        return CreateSectionHeader(parent, tier + "Section",
+            hard ? "HARD  •  LONG-TERM MAGIC RUNE MISSIONS" :
+                tier.ToString().ToUpperInvariant() + " MISSIONS",
+            hard ? HardColor : GoldColor,
+            hard ? new Color(0.25f, 0.05f, 0.05f, 0.95f) :
+                new Color(0.08f, 0.08f, 0.1f, 0.95f));
+    }
+
+    GameObject CreateSectionHeader(Transform parent, string labelText,
+        Color labelColor)
+    {
+        return CreateSectionHeader(parent, "CompletedSection", labelText,
+            labelColor, new Color(0.04f, 0.18f, 0.18f, 0.95f));
+    }
+
+    GameObject CreateSectionHeader(Transform parent, string objectName,
+        string labelText, Color labelColor, Color backgroundColor)
+    {
+        GameObject header = CreateImageObject(objectName, parent,
+            backgroundColor);
         LayoutElement element = header.AddComponent<LayoutElement>();
         element.preferredHeight = 72f;
         element.minHeight = 72f;
-        TMP_Text label = CreateText(tier + "Label", header.transform,
-            tier == AchievementTier.Hard
-                ? "HARD  •  LONG-TERM MAGIC RUNE MISSIONS"
-                : tier.ToString().ToUpperInvariant() + " MISSIONS",
+        TMP_Text label = CreateText(objectName + "Label", header.transform,
+            labelText,
             27f, Vector2.zero, Vector2.one, TextAlignmentOptions.Center);
-        label.color = tier == AchievementTier.Hard ? HardColor : GoldColor;
+        label.color = labelColor;
+        return header;
     }
 
     AchievementCard CreateCard(Transform parent, int index)
@@ -301,13 +324,19 @@ public sealed class AchievementsPanel : MonoBehaviour
         return card;
     }
 
-    bool HasCompleteLayout()
+    bool IsLayoutComplete()
     {
         if (layoutVersion != CurrentLayoutVersion || safeAreaRoot == null ||
             summaryText == null || scrollRect == null || backButton == null ||
-            cards == null || cards.Length != AchievementSystem.Definitions.Count)
+            completedSectionHeader == null || tierSectionHeaders == null ||
+            tierSectionHeaders.Length != 3 || cards == null ||
+            cards.Length != AchievementSystem.Definitions.Count)
         {
             return false;
+        }
+        for (int i = 0; i < tierSectionHeaders.Length; i++)
+        {
+            if (tierSectionHeaders[i] == null) return false;
         }
         for (int i = 0; i < cards.Length; i++)
         {
@@ -371,6 +400,61 @@ public sealed class AchievementsPanel : MonoBehaviour
             card.Status.color = canClaim
                 ? new Color(0.12f, 0.06f, 0.16f, 1f)
                 : rewarded ? tierColor : Color.white;
+        }
+
+        ReorderCards(definitions);
+    }
+
+    void ReorderCards(System.Collections.Generic.IReadOnlyList<
+        AchievementDefinition> definitions)
+    {
+        int completedCount = 0;
+        for (int i = 0; i < definitions.Count; i++)
+        {
+            if (AchievementSystem.IsComplete(definitions[i])) completedCount++;
+        }
+
+        int siblingIndex = 0;
+        completedSectionHeader.SetActive(completedCount > 0);
+        if (completedCount > 0)
+        {
+            completedSectionHeader.transform.SetSiblingIndex(siblingIndex++);
+            for (int i = 0; i < definitions.Count; i++)
+            {
+                if (AchievementSystem.IsComplete(definitions[i]))
+                {
+                    cards[i].Root.transform.SetSiblingIndex(siblingIndex++);
+                }
+            }
+        }
+
+        for (int tierIndex = 0; tierIndex < tierSectionHeaders.Length;
+            tierIndex++)
+        {
+            bool hasIncomplete = false;
+            for (int i = 0; i < definitions.Count; i++)
+            {
+                if ((int)definitions[i].Tier == tierIndex &&
+                    !AchievementSystem.IsComplete(definitions[i]))
+                {
+                    hasIncomplete = true;
+                    break;
+                }
+            }
+
+            GameObject header = tierSectionHeaders[tierIndex];
+            header.SetActive(hasIncomplete);
+            if (!hasIncomplete) continue;
+
+            header.transform.SetSiblingIndex(siblingIndex++);
+            for (int i = 0; i < definitions.Count; i++)
+            {
+                if ((int)definitions[i].Tier == tierIndex &&
+                    !AchievementSystem.IsComplete(definitions[i]))
+                {
+                    cards[i].Root.transform.SetSiblingIndex(siblingIndex++);
+                }
+            }
         }
     }
 
