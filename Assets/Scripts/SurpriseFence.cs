@@ -6,12 +6,14 @@ public class SurpriseFence : MonoBehaviour
     [SerializeField] float extraHeight = 2f;
     [SerializeField] float growSpeed = 10f;
     [SerializeField, Range(0f, 1f)] float surpriseChance = 0.2f;
+    [Tooltip("Visual child that grows for a surprise fence. The collider root is never scaled.")]
+    [SerializeField] Transform visualRoot;
 
     Transform playerTransform;
     bool isSurprise;
     bool triggered;
-    Vector3 originalScale;
-    Vector3 targetScale;
+    Vector3 originalVisualScale;
+    Vector3 targetVisualScale;
 
     public bool IsSurprise => isSurprise;
 
@@ -25,9 +27,17 @@ public class SurpriseFence : MonoBehaviour
         isSurprise = Random.value <= surpriseChance;
         triggered = false;
         
-        // Save base scale so we can reset it when returned to object pool.
-        originalScale = transform.localScale;
-        targetScale = originalScale + new Vector3(0f, extraHeight, 0f);
+        ResolveVisualRoot();
+
+        // Only the rendered model grows. Scaling this component's transform
+        // also scaled the root BoxCollider, making surprise fences collide
+        // much earlier than normal fences.
+        if (visualRoot != null)
+        {
+            originalVisualScale = visualRoot.localScale;
+            targetVisualScale = originalVisualScale +
+                new Vector3(0f, extraHeight, 0f);
+        }
 
         if (isSurprise && playerTransform == null)
         {
@@ -38,8 +48,11 @@ public class SurpriseFence : MonoBehaviour
 
     void OnDisable()
     {
-        // Reset scale for object pool.
-        transform.localScale = originalScale;
+        // Reset only the presentation for object-pool reuse.
+        if (visualRoot != null)
+        {
+            visualRoot.localScale = originalVisualScale;
+        }
     }
 
     void Update()
@@ -58,8 +71,21 @@ public class SurpriseFence : MonoBehaviour
 
         if (triggered)
         {
-            // Grow the fence quickly.
-            transform.localScale = Vector3.Lerp(transform.localScale, targetScale, Time.deltaTime * growSpeed);
+            // Grow the visual child while preserving the normal collider.
+            if (visualRoot != null)
+            {
+                visualRoot.localScale = Vector3.Lerp(
+                    visualRoot.localScale, targetVisualScale,
+                    Time.deltaTime * growSpeed);
+            }
+        }
+    }
+
+    void ResolveVisualRoot()
+    {
+        if (visualRoot == null)
+        {
+            visualRoot = transform.Find("Model");
         }
     }
 }

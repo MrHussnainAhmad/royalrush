@@ -12,6 +12,9 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField] GameObject checkPointChunkPrefab;
     [SerializeField] GameObject startingNoChunkPrefab;
 
+    [Header("Chunk Candles")]
+    [SerializeField] GameObject[] candlePrefabs;
+
     [Header("Powerups")]
     [SerializeField] GameObject[] powerPrefabs;
 
@@ -97,6 +100,13 @@ public class LevelGenerator : MonoBehaviour
 
     static LevelGenerator gravityOwner;
 
+    static readonly Vector3 CandlePositionA =
+        new Vector3(-5.63500023f, 0f, 0f);
+    static readonly Vector3 CandlePositionB =
+        new Vector3(5.36600018f, 0f, 0f);
+    static readonly Color CandleLightColor =
+        new Color(1f, 0.48f, 0.18f, 1f);
+
     sealed class ChunkRuntimeState
     {
         public readonly Transform Transform;
@@ -117,6 +127,8 @@ public class LevelGenerator : MonoBehaviour
         public bool SpawnApple;
         public bool AllowFences;
         public bool ContentInitialized;
+        public readonly bool IsRoofed;
+        public bool RoofedBonusGiven;
 
         public ChunkRuntimeState(GameObject chunk, float defaultExtent)
         {
@@ -138,6 +150,7 @@ public class LevelGenerator : MonoBehaviour
             DefaultRendererStates = new bool[Renderers.Length];
             DefaultColliderStates = new bool[Colliders.Length];
             DefaultLightStates = new bool[Lights.Length];
+            IsRoofed = chunk.CompareTag("roofed");
 
             for (int i = 0; i < Renderers.Length; i++)
             {
@@ -208,7 +221,11 @@ public class LevelGenerator : MonoBehaviour
 
         PlanNextCheckpoint();
         BuildPoolPrefabList();
-        SpawnStartingChunks();
+
+        // Prevent the SceneTransition from clearing the black screen until track is built.
+        SceneTransition.WaitCondition = () => !spawningStartingChunks;
+        StartCoroutine(SpawnStartingChunksAsync());
+
         UpdateChunkActivation();
         PrepareNearbyChunkContent(3);
 
@@ -220,7 +237,24 @@ public class LevelGenerator : MonoBehaviour
 
     void Update()
     {
-        moveChunks();
+        // SpawnStartingChunksAsync deliberately yields to spread construction
+        // across frames. Do not let normal streaming interleave random chunks
+        // between the two opening nochunk prefabs while that coroutine yields.
+        if (spawningStartingChunks)
+        {
+            UpdateChunkActivation();
+            PrepareNearbyChunkContent(contentInitializationsPerFrame);
+            return;
+        }
+
+        bool preControlPresentation = gameManager != null &&
+                                      !gameManager.GameStarted &&
+                                      !gameManager.GameOver;
+        float movementDeltaTime = preControlPresentation
+            ? Time.unscaledDeltaTime
+            : Time.deltaTime;
+
+        moveChunks(movementDeltaTime, preControlPresentation);
         int chunksSpawned = MaintainPreparedTrack();
         UpdateChunkActivation();
         PrepareNearbyChunkContent(contentInitializationsPerFrame);
@@ -295,19 +329,25 @@ public class LevelGenerator : MonoBehaviour
         cameraController?.SetContinuousSpeedEffect(powerSpeedMultiplier > 1);
     }
 
-    void SpawnStartingChunks()
+    System.Collections.IEnumerator SpawnStartingChunksAsync()
     {
         if (startingNoChunkPrefab != null)
         {
             for (int i = 0; i < startingNoChunkCount; i++)
             {
                 SpawnSpecificChunk(startingNoChunkPrefab, false);
+                yield return null; // Wait one frame to avoid CPU spike
             }
         }
 
         for (int i = 0; i < startingChunkAmount; i++)
         {
             SpawnOneChunk();
+            // Spawn 2 chunks per frame to speed up loading while still being smooth
+            if (i % 2 == 1)
+            {
+                yield return null; 
+            }
         }
 
         spawningStartingChunks = false;
@@ -388,14 +428,77 @@ public class LevelGenerator : MonoBehaviour
 
         GameObject newChunk = Instantiate(chunkPrefab, spawnPosition,
             Quaternion.identity, ChunkParent);
+        AddChunkCandles(newChunk);
         chunkSources[newChunk] = chunkPrefab;
         GetChunkRuntimeState(newChunk);
         return newChunk;
     }
 
+    void AddChunkCandles(GameObject chunk)
+    {
+        if (chunk == null || chunk.CompareTag("roofed") ||
+            candlePrefabs == null || candlePrefabs.Length == 0)
+        {
+            return;
+        }
+
+        int firstIndex = Random.Range(0, candlePrefabs.Length);
+        int secondIndex = Random.Range(0, candlePrefabs.Length);
+        if (candlePrefabs.Length > 1 && secondIndex == firstIndex)
+        {
+            secondIndex = (firstIndex + Random.Range(1,
+                candlePrefabs.Length)) % candlePrefabs.Length;
+        }
+
+        AddChunkCandle(chunk.transform, "Chunk Candle A",
+            candlePrefabs[firstIndex], CandlePositionA);
+        AddChunkCandle(chunk.transform, "Chunk Candle B",
+            candlePrefabs[secondIndex], CandlePositionB);
+    }
+
+    static void AddChunkCandle(Transform chunk, string markerName,
+        GameObject candlePrefab, Vector3 localPosition)
+    {
+        if (chunk == null || candlePrefab == null ||
+            chunk.Find(markerName) != null)
+        {
+            return;
+        }
+
+        GameObject marker = new GameObject(markerName);
+        marker.transform.SetParent(chunk, false);
+        marker.transform.localPosition = localPosition;
+
+        GameObject candle = Instantiate(candlePrefab, marker.transform);
+        candle.name = candlePrefab.name;
+        candle.transform.localPosition = Vector3.zero;
+        candle.transform.localRotation = Quaternion.identity;
+
+        Light[] lights = candle.GetComponentsInChildren<Light>(true);
+        if (lights.Length == 0)
+        {
+            GameObject lightObject = new GameObject("Point Light");
+            lightObject.transform.SetParent(candle.transform, false);
+            lightObject.transform.localPosition = Vector3.up * 0.65f;
+            lights = new[] { lightObject.AddComponent<Light>() };
+        }
+
+        for (int i = 0; i < lights.Length; i++)
+        {
+            Light candleLight = lights[i];
+            candleLight.type = LightType.Point;
+            candleLight.enabled = true;
+            candleLight.color = CandleLightColor;
+            candleLight.range = 3.6f;
+            candleLight.intensity = 1.65f;
+            candleLight.shadows = LightShadows.None;
+        }
+    }
+
     void RecycleChunk(GameObject chunk)
     {
         ChunkRuntimeState state = GetChunkRuntimeState(chunk);
+        state.RoofedBonusGiven = false;
 
         // A missed checkpoint trigger used to leave checkpointSpawned true
         // forever. Once the finite prepared track drained, the road and all of
@@ -906,6 +1009,7 @@ public class LevelGenerator : MonoBehaviour
 
             GameObject pooledChunk = Instantiate(prefab,
                 new Vector3(0f, -1000f, 0f), Quaternion.identity, ChunkParent);
+            AddChunkCandles(pooledChunk);
             chunkSources[pooledChunk] = prefab;
             ChunkRuntimeState state = GetChunkRuntimeState(pooledChunk);
             SetChunkRenderersNear(state, false, true);
@@ -998,18 +1102,31 @@ public class LevelGenerator : MonoBehaviour
         return foundSurface;
     }
 
-    void moveChunks()
+    void moveChunks(float deltaTime, bool presentationOnly)
     {
-        Vector3 movement = Vector3.back * (MoveSpeed * Time.deltaTime);
+        Vector3 movement = Vector3.back * (MoveSpeed * deltaTime);
         float recyclePositionZ = GetCameraPositionZ() - chunkLength;
+        float playerZ = playerTransform != null ? playerTransform.position.z : 0f;
 
         for (int i = Chunks.Count - 1; i >= 0; i--)
         {
             GameObject Chunk = Chunks[i];
             Chunk.transform.position += movement;
             ChunkRuntimeState state = GetChunkRuntimeState(Chunk);
-            if (state.Transform.position.z + state.FrontExtent <=
-                recyclePositionZ)
+
+            if (!presentationOnly && state.IsRoofed && !state.RoofedBonusGiven)
+            {
+                if (state.Transform.position.z - state.FrontExtent <= playerZ)
+                {
+                    state.RoofedBonusGiven = true;
+                    if (GameManager.Instance != null)
+                    {
+                        GameManager.Instance.StartTime(5f);
+                    }
+                }
+            }
+
+            if (state.Transform.position.z + state.FrontExtent <= recyclePositionZ)
             {
                 Chunks.RemoveAt(i);
                 RecycleChunk(Chunk);

@@ -300,17 +300,20 @@ public class MainMenu : MonoBehaviour
         if (menuCharacterAnimator != null)
         {
             menuCharacterAnimator.enabled = true;
-            
-            // Play the complete turn/flip into run clip before transitioning
-            // into gameplay. The same humanoid controller retargets this
-            // sequence onto a selected menu character.
-            menuCharacterAnimator.ResetTrigger("Play");
-            menuCharacterAnimator.SetTrigger("Play");
+
             MenuCharacterIdleDriver idleDriver =
                 menuCharacter != null
                     ? menuCharacter.GetComponent<MenuCharacterIdleDriver>()
                     : null;
             idleDriver?.NotifyPlayRequested();
+
+            // MenuKingController's Play state uses the dedicated
+            // "flip and run" clip. Never swap to the gameplay controller in
+            // Menu; its plain Run state belongs exclusively to Main.
+            menuCharacterAnimator.applyRootMotion = false;
+            menuCharacterAnimator.ResetTrigger("Play");
+            menuCharacterAnimator.SetTrigger("Play");
+            menuCharacterAnimator.Update(0f);
 
             yield return new WaitForSecondsRealtime(playAnimationLeadTime);
         }
@@ -584,6 +587,8 @@ public class MainMenu : MonoBehaviour
         {
             return;
         }
+        
+        CharacterProgress.ProcessDeprecatedCharacters(characterCatalog);
 
         characterDataInitialized = true;
         if (characterCatalog != null)

@@ -100,7 +100,18 @@ public class FenceChunk : MonoBehaviour
             availableLanes.Add(i);
         }
 
-        int fencesToSpawn = spawnFences ? Random.Range(0, lanes.Length) : 0;
+        bool isRoofedChunk = CompareTag("roofed");
+        int fencesToSpawn = 0;
+        if (spawnFences && lanes.Length > 0)
+        {
+            // Roofed chunks are substantially longer than regular chunks. A
+            // zero-fence roll followed by a failed coin roll made the whole
+            // tunnel look empty, so reserve at least one lane for a fence and
+            // leave the remaining lanes available for an apple and coin line.
+            fencesToSpawn = isRoofedChunk
+                ? 1
+                : Random.Range(0, lanes.Length);
+        }
 
         for (int i = 0; i < fencesToSpawn; i++)
         {
@@ -123,7 +134,8 @@ public class FenceChunk : MonoBehaviour
             yield return null;
         }
 
-        if (Random.value <= coinSpwanChance && availableLanes.Count > 0)
+        if ((isRoofedChunk || Random.value <= coinSpwanChance) &&
+            availableLanes.Count > 0)
         {
             int selectedLane = SelectLane();
 

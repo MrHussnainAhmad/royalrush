@@ -95,7 +95,17 @@ public class CharacterVisualLoader
         animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
         animator.ResetTrigger("Play");
 
-        animator.Play(MenuIdleStateName, 0, 0f);
+        // Try the dedicated MenuIdle state first.
+        // If it doesn't exist in this controller, cross-fade into layer 0
+        // so whatever state is there still plays the assigned idle clip.
+        if (animator.HasState(0, Animator.StringToHash("Base Layer." + MenuIdleStateName)))
+        {
+            animator.Play(MenuIdleStateName, 0, 0f);
+        }
+        else
+        {
+            animator.CrossFadeInFixedTime(MenuIdleStateName, 0.1f, 0, 0f);
+        }
     }
 
     static RuntimeAnimatorController GetCharacterController(
@@ -127,6 +137,7 @@ public class CharacterVisualLoader
         overrideController.GetOverrides(overrides);
 
         bool replacedIdle = false;
+        int firstValidIndex = -1;
         for (int i = 0; i < overrides.Count; i++)
         {
             AnimationClip original = overrides[i].Key;
@@ -135,7 +146,12 @@ public class CharacterVisualLoader
                 continue;
             }
 
-            if (IsIdleClipName(original.name))
+            if (firstValidIndex < 0)
+            {
+                firstValidIndex = i;
+            }
+
+            if (IsIdleClipName(original.name) && character.IdleAnimation != null)
             {
                 overrides[i] = new KeyValuePair<AnimationClip, AnimationClip>(
                     original, character.IdleAnimation);
@@ -143,10 +159,20 @@ public class CharacterVisualLoader
             }
         }
 
+        // Safety: if no clip had "idle" in its name (e.g. the base controller
+        // uses a generic clip name), force-replace the first available slot so
+        // the assigned IdleAnimation always wins in the menu.
         if (!replacedIdle)
         {
-            Object.Destroy(overrideController);
-            return baseController;
+            if (firstValidIndex < 0)
+            {
+                Object.Destroy(overrideController);
+                return baseController;
+            }
+
+            overrides[firstValidIndex] = new KeyValuePair<AnimationClip, AnimationClip>(
+                overrides[firstValidIndex].Key, character.IdleAnimation);
+            replacedIdle = true;
         }
 
         overrideController.ApplyOverrides(overrides);
@@ -418,9 +444,16 @@ public class CharacterVisualLoader
             return false;
         }
 
+        RuntimeAnimatorController originalController = null;
         Transform oldModel = playerTransform.Find("Model");
         if (oldModel != null)
         {
+            Animator oldAnimator = FindHumanoidAnimator(oldModel.gameObject);
+            if (oldAnimator != null)
+            {
+                originalController = oldAnimator.runtimeAnimatorController;
+            }
+            
             oldModel.gameObject.SetActive(false);
             Object.Destroy(oldModel.gameObject);
         }
@@ -428,10 +461,19 @@ public class CharacterVisualLoader
         GameObject newModel = Object.Instantiate(saved.Model, playerTransform);
         newModel.name = "Model";
         newModel.transform.localPosition = Vector3.up * saved.GroundOffset;
-        newModel.transform.localRotation = Quaternion.Euler(saved.RotationOffset);
+        newModel.transform.localRotation = Quaternion.identity;
         newModel.transform.localScale = Vector3.one * saved.ScaleMultiplier;
 
-        PrepareVisualOnlyComponents(newModel, catalog);
+        Animator replacementAnimator = FindHumanoidAnimator(newModel);
+        if (replacementAnimator != null)
+        {
+            ConfigureAnimator(replacementAnimator, GetCharacterController(originalController, saved), catalog, false);
+        }
+        else
+        {
+            PrepareVisualOnlyComponents(newModel, catalog);
+        }
+
         return true;
     }
 }

@@ -38,9 +38,9 @@ Thumbs.db
 Desktop.ini
 
 # Scratch / loose files in project root
-*.jpeg
-*.jpg
-*.png
+/\*.jpeg
+/\*.jpg
+/\*.png
 fix_fox_normals.py
 
 # Antigravity IDE

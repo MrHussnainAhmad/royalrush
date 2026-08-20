@@ -1,10 +1,28 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 public enum CharacterPurchaseCurrency
 {
     Coins = 0,
     MagicRune = 1
+}
+
+public enum CharacterPower
+{
+    None = 0,
+    FreeRespawn = 1,
+    DoubleCoins = 2,
+    ScoreMultiplier = 3,
+    ShieldBoost = 4,
+    MagnetBoost = 5
+}
+
+[Serializable]
+public struct DeprecatedCharacter
+{
+    public string Id;
+    public int RefundPrice;
+    public CharacterPurchaseCurrency RefundCurrency;
 }
 
 [Serializable]
@@ -17,9 +35,11 @@ public sealed class CharacterDefinition
     [SerializeField] CharacterPurchaseCurrency purchaseCurrency =
         CharacterPurchaseCurrency.Coins;
     [SerializeField] AnimationClip idleAnimation;
+    [SerializeField] AnimationClip runAnimation;
     [SerializeField] Vector3 rotationOffset;
     [SerializeField, Min(0.01f)] float scaleMultiplier = 1f;
     [SerializeField] float groundOffset;
+    [SerializeField] CharacterPower power = CharacterPower.None;
 
     public string Id => id;
     public string DisplayName => string.IsNullOrWhiteSpace(displayName)
@@ -31,9 +51,11 @@ public sealed class CharacterDefinition
     public bool UsesMagicRunes =>
         purchaseCurrency == CharacterPurchaseCurrency.MagicRune;
     public AnimationClip IdleAnimation => idleAnimation;
+    public AnimationClip RunAnimation => runAnimation;
     public Vector3 RotationOffset => rotationOffset;
     public float ScaleMultiplier => Mathf.Max(0.01f, scaleMultiplier);
     public float GroundOffset => groundOffset;
+    public CharacterPower Power => power;
     public bool IsValid => !string.IsNullOrWhiteSpace(id) && model != null;
 
     public CharacterDefinition(string stableId, string name, GameObject sourceModel,
@@ -56,6 +78,7 @@ public sealed class CharacterDefinition
 public sealed class CharacterCatalog : ScriptableObject
 {
     [SerializeField] CharacterDefinition[] characters;
+    [SerializeField] DeprecatedCharacter[] deprecatedCharacters;
     [SerializeField, HideInInspector] GameObject[] models;
     [SerializeField] Sprite buttonSprite;
     [SerializeField] Sprite backgroundSprite;
@@ -111,6 +134,8 @@ public sealed class CharacterCatalog : ScriptableObject
             return legacyDefinitions;
         }
     }
+
+    public DeprecatedCharacter[] DeprecatedCharacters => deprecatedCharacters != null ? deprecatedCharacters : Array.Empty<DeprecatedCharacter>();
 
     public Sprite ButtonSprite => buttonSprite;
     public Sprite BackgroundSprite => backgroundSprite;

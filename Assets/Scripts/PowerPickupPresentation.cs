@@ -238,6 +238,7 @@ public sealed class PowerUpManager
     float doubleScoreExpires;
     float quadScoreExpires;
     float flashExpires;
+    float respawnFlashExpires;
     float magnetExpires;
     float superBootExpires;
     float nextMagnetScanTime;
@@ -245,19 +246,38 @@ public sealed class PowerUpManager
     readonly Sprite[] powerIcons = new Sprite[6];
     readonly float[] powerDurations = new float[6];
 
-    public static int CoinMultiplier => IsActive(Instance?.doubleCoinsExpires ?? 0f) ? 2 : 1;
+    public static int CoinMultiplier
+    {
+        get
+        {
+            int baseMultiplier = 1;
+            if (GameManager.Instance != null && GameManager.Instance.ActiveCharacterPower == CharacterPower.DoubleCoins)
+            {
+                baseMultiplier = 2;
+            }
+            return IsActive(Instance?.doubleCoinsExpires ?? 0f) ? 2 * baseMultiplier : baseMultiplier;
+        }
+    }
 
     public static int ScoreMultiplier
     {
         get
         {
-            if (IsActive(Instance?.quadScoreExpires ?? 0f)) return 4;
-            if (IsActive(Instance?.doubleScoreExpires ?? 0f)) return 2;
-            return 1;
+            int baseMultiplier = 1;
+            if (GameManager.Instance != null && GameManager.Instance.ActiveCharacterPower == CharacterPower.ScoreMultiplier)
+            {
+                baseMultiplier = 2;
+            }
+
+            if (IsActive(Instance?.quadScoreExpires ?? 0f)) return 4 * baseMultiplier;
+            if (IsActive(Instance?.doubleScoreExpires ?? 0f)) return 2 * baseMultiplier;
+            return baseMultiplier;
         }
     }
 
-    public static bool IsFlashActive => IsActive(Instance?.flashExpires ?? 0f);
+    public static bool IsFlashActive =>
+        IsActive(Instance?.flashExpires ?? 0f) ||
+        IsActive(Instance?.respawnFlashExpires ?? 0f);
     public static bool IsSuperBootActive =>
         IsActive(Instance?.superBootExpires ?? 0f);
     public PowerUpManager(Transform playerTransform, Transform hudParent,
@@ -273,6 +293,19 @@ public sealed class PowerUpManager
     {
         AchievementSystem.ReportPowerUsed(powerType);
         float duration = PowerProgress.GetDuration(powerType, level);
+
+        if (GameManager.Instance != null)
+        {
+            if (powerType == PowerType.Flash && GameManager.Instance.ActiveCharacterPower == CharacterPower.ShieldBoost)
+            {
+                duration *= 2f;
+            }
+            else if (powerType == PowerType.Magnet && GameManager.Instance.ActiveCharacterPower == CharacterPower.MagnetBoost)
+            {
+                duration *= 2f;
+            }
+        }
+
         float expiresAt = Time.time + duration;
         int powerIndex = (int)powerType;
         powerIcons[powerIndex] = icon;
@@ -302,6 +335,30 @@ public sealed class PowerUpManager
 
         ApplyScoreSpeedMultiplier();
         hud.Show(icon, duration, expiresAt);
+    }
+
+    /// <summary>
+    /// Grants short post-respawn collision protection without treating it as a
+    /// collected power or adding it to the active-power HUD.
+    /// </summary>
+    public void ActivateRespawnProtection(float duration)
+    {
+        if (player == null || duration <= 0f)
+        {
+            return;
+        }
+
+        respawnFlashExpires = Mathf.Max(respawnFlashExpires,
+            Time.time + duration);
+
+        RespawnProtectionAura aura =
+            player.GetComponent<RespawnProtectionAura>();
+        if (aura == null)
+        {
+            aura = player.gameObject.AddComponent<RespawnProtectionAura>();
+        }
+
+        aura.ShowUntil(respawnFlashExpires);
     }
 
     public void Tick()
@@ -342,11 +399,13 @@ public sealed class PowerUpManager
         doubleScoreExpires = 0f;
         quadScoreExpires = 0f;
         flashExpires = 0f;
+        respawnFlashExpires = 0f;
         magnetExpires = 0f;
         superBootExpires = 0f;
         appliedSpeedMultiplier = 1;
         levelGenerator?.SetPowerSpeedMultiplier(1);
         hud.Hide();
+        HideRespawnProtectionAura();
     }
 
     public void SetHudVisible(bool visible)
@@ -363,10 +422,28 @@ public sealed class PowerUpManager
     {
         levelGenerator?.SetPowerSpeedMultiplier(1);
         hud.Dispose();
+        HideRespawnProtectionAura();
 
         if (Instance == this)
         {
             Instance = null;
+        }
+    }
+
+    void HideRespawnProtectionAura()
+    {
+        // Unity's destroyed-object null semantics are not respected by C#'s
+        // null-conditional operator during scene teardown.
+        if (player == null)
+        {
+            return;
+        }
+
+        RespawnProtectionAura aura =
+            player.GetComponent<RespawnProtectionAura>();
+        if (aura != null)
+        {
+            aura.Hide();
         }
     }
 

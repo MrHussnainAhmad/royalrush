@@ -43,6 +43,9 @@ public sealed class CharacterGalleryPanel : MonoBehaviour,
     GameObject currentCharacter;
     RenderTexture previewTexture;
     RuntimeAnimatorController previewAnimatorController;
+    Image coinIconImage;
+    Sprite coinSprite;
+    Sprite magicRuneSprite;
     Action closeRequested;
     Action walletChanged;
     Action<CharacterDefinition> selectionChanged;
@@ -300,13 +303,17 @@ public sealed class CharacterGalleryPanel : MonoBehaviour,
         Transform coinPill = CreateFramedPanel("Coin Balance", header,
             new Vector2(0.78f, 0.16f), new Vector2(0.982f, 0.84f),
             Gold, DeepPurple, 3f);
-        Sprite coinSprite = Resources.Load<Sprite>("UIIcons/coin");
+        
+        coinSprite = Resources.Load<Sprite>("UIIcons/coin");
+        magicRuneSprite = Resources.Load<Sprite>("UIIcons/magicRune");
+
         GameObject coinIcon = CreateImageObject("Coin", coinPill, Color.white,
             coinSprite, false);
         SetAnchoredRect(coinIcon.GetComponent<RectTransform>(),
             new Vector2(0.05f, 0.17f), new Vector2(0.3f, 0.83f),
             Vector2.zero, Vector2.zero);
-        coinIcon.GetComponent<Image>().preserveAspect = true;
+        coinIconImage = coinIcon.GetComponent<Image>();
+        coinIconImage.preserveAspect = true;
 
         coinBalanceText = CreateText("Balance", coinPill, "0", 28f,
             textTemplate, TextAlignmentOptions.Center);
@@ -619,6 +626,13 @@ public sealed class CharacterGalleryPanel : MonoBehaviour,
             coinBalanceText.text = character.UsesMagicRunes
                 ? MagicRuneInventory.Count.ToString("N0")
                 : CoinWallet.Balance.ToString("N0");
+        }
+        
+        if (coinIconImage != null)
+        {
+            coinIconImage.sprite = character.UsesMagicRunes && magicRuneSprite != null
+                ? magicRuneSprite
+                : coinSprite;
         }
 
         bool owned = CharacterProgress.IsOwned(character);

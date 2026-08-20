@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     }
 
     public static GameManager Instance { get; private set; }
+    public CharacterPower ActiveCharacterPower { get; private set; }
 
     [SerializeField] PlayerContoller playerContoller;
     [SerializeField] ScoreManager scoreManager;
@@ -25,6 +26,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] TMP_Text gameOverScoreText;
     [SerializeField] TMP_Text gameOverCoinText;
     [SerializeField] TMP_Text gameOverReasonText;
+    [SerializeField] TMP_Text powerActivatedText;
+    [SerializeField, Min(0f)] float powerTextDisplayDuration = 15f;
     [SerializeField] Button gameOverMenuButton;
     [SerializeField] GameObject readyBackground;
     [SerializeField] GameObject gameOverBackground;
@@ -55,10 +58,14 @@ public class GameManager : MonoBehaviour
     [Header("Magic Rune Respawn")]
     [SerializeField] RespawnPopup respawnPopup;
     [SerializeField, Min(0.1f)] float respawnTimeBonus = 10f;
+    [SerializeField, Min(0f)] float respawnFlashDuration = 5f;
 
     float timeLeft;
     bool gameover = false;
+    int revivesUsed = 0;
     bool gameStarted = false;
+    
+    public int RevivesUsed => revivesUsed;
     public bool GameStarted => gameStarted;
     bool isPaused = false;
     bool resumeCountdownRunning = false;
@@ -71,6 +78,7 @@ public class GameManager : MonoBehaviour
     PowerUpManager powerUpManager;
     Coroutine rockGameOverRoutine;
     float activeRunSeconds;
+    string activeCharacterName;
     float missionProgressUpdateTimer;
     int reportedRunSeconds;
     bool missionRunCommitted;
@@ -85,6 +93,11 @@ public class GameManager : MonoBehaviour
         Instance = this;
         timeLeft = startTime;
         timeIcon = UIEmojiIcon.Create(timeText, "UIIcons/hourglass");
+
+        if (powerActivatedText != null)
+        {
+            powerActivatedText.gameObject.SetActive(false);
+        }
 
         if (scoreManager == null)
         {
@@ -200,8 +213,26 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        Instance = this;
+
+        CharacterCatalog catalog = Resources.Load<CharacterCatalog>("CharacterCatalog");
+        if (catalog != null)
+        {
+            CharacterProgress.ProcessDeprecatedCharacters(catalog);
+            CharacterDefinition saved = CharacterProgress.GetSelected(catalog.Characters);
+            if (saved != null)
+            {
+                ActiveCharacterPower = saved.Power;
+                if (ActiveCharacterPower != CharacterPower.None)
+                {
+                    activeCharacterName = saved.DisplayName;
+                }
+            }
+        }
+
         Time.timeScale = 0f;
         playerContoller.enabled = false;
+        playerContoller.PrepareRunningPresentation();
         musicSource.volume = GameSettings.SoundVolume;
         musicSource.Play();
         SetGameOverVisible(false);
@@ -231,6 +262,14 @@ public class GameManager : MonoBehaviour
         }
 
         timeLeft += time;
+    }
+    public int GetReviveCost()
+    {
+        if (ActiveCharacterPower == CharacterPower.FreeRespawn && revivesUsed == 0)
+        {
+            return 0;
+        }
+        return Mathf.Max(1, revivesUsed);
     }
     public float TimeLeft
     {
@@ -415,12 +454,12 @@ public class GameManager : MonoBehaviour
     void PresentDeathOutcome(GameOverReason reason,
         float gameOverFadeDuration = 0.4f)
     {
-        int requiredRunes = MagicRuneInventory.GetRespawnCost(
-            successfulRespawns);
+        int requiredRunes = GetReviveCost();
         if (respawnPopup != null &&
             MagicRuneInventory.CanAfford(requiredRunes))
         {
             awaitingRespawnChoice = true;
+            playerContoller?.PlayDeathIdle();
             respawnPopup.Show(requiredRunes, MagicRuneInventory.Count);
             
             if (respawnTimeoutRoutine != null) StopCoroutine(respawnTimeoutRoutine);
@@ -447,14 +486,14 @@ public class GameManager : MonoBehaviour
             return;
         }
 
-        int requiredRunes = MagicRuneInventory.GetRespawnCost(
-            successfulRespawns);
+        int requiredRunes = GetReviveCost();
         if (!MagicRuneInventory.TrySpend(requiredRunes))
         {
             FinalizeGameOver(pendingGameOverReason);
             return;
         }
 
+        revivesUsed++;
         successfulRespawns++;
         awaitingRespawnChoice = false;
         respawnPopup.HideImmediate();
@@ -472,6 +511,7 @@ public class GameManager : MonoBehaviour
 
         playerContoller.ResetAfterRespawn();
         playerContoller.enabled = true;
+        powerUpManager.ActivateRespawnProtection(respawnFlashDuration);
         SetGameplayScreenVisible(true);
         powerUpManager.SetHudVisible(true);
         SetPauseButtonVisible(true);
@@ -731,11 +771,23 @@ public class GameManager : MonoBehaviour
         gameStarted = true;
         isPaused = false;
         resumeCountdownRunning = false;
+        playerContoller.BeginGameplayControl();
         playerContoller.enabled = true;
         SetGameplayScreenVisible(true);
         powerUpManager.SetHudVisible(true);
         SetPauseButtonVisible(true);
         Time.timeScale = 1f;
+
+        if (ActiveCharacterPower != CharacterPower.None && !string.IsNullOrEmpty(activeCharacterName))
+        {
+            Debug.Log($"[PowerText] Triggering power text for {activeCharacterName} with power {ActiveCharacterPower}");
+            StartCoroutine(ShowPowerActivatedText(activeCharacterName, ActiveCharacterPower));
+            activeCharacterName = null; // Only show once
+        }
+        else
+        {
+            Debug.Log($"[PowerText] Not triggering text. Power: {ActiveCharacterPower}, Name: {activeCharacterName}");
+        }
     }
 
     void SetCountdownVisible(bool visible)
@@ -854,6 +906,8 @@ public class GameManager : MonoBehaviour
             if (!child.activeSelf || child == pausePanel ||
                 child == gameOverBackground || child == readyBackground ||
                 (countdownText != null && child == countdownText.gameObject) ||
+                (powerActivatedText != null &&
+                 child == powerActivatedText.gameObject) ||
                 (missionsPanel != null && child == missionsPanel.gameObject))
             {
                 continue;
@@ -1245,4 +1299,40 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    string GetPowerDisplayName(CharacterPower power)
+    {
+        switch (power)
+        {
+            case CharacterPower.FreeRespawn: return "Rebirth";
+            case CharacterPower.DoubleCoins: return "Harvestor";
+            case CharacterPower.ScoreMultiplier: return "Super Speed";
+            case CharacterPower.ShieldBoost: return "Super Shield";
+            case CharacterPower.MagnetBoost: return "Collector";
+            default: return power.ToString();
+        }
+    }
+
+    IEnumerator ShowPowerActivatedText(string characterName, CharacterPower power)
+    {
+        if (powerActivatedText == null || power == CharacterPower.None)
+        {
+            if (powerActivatedText != null)
+            {
+                powerActivatedText.gameObject.SetActive(false);
+            }
+            yield break;
+        }
+
+        Color baseColor = powerActivatedText.color;
+        powerActivatedText.color = new Color(baseColor.r, baseColor.g,
+            baseColor.b, 1f);
+        powerActivatedText.text =
+            $"{characterName}'s {GetPowerDisplayName(power)} Activated!";
+        powerActivatedText.gameObject.SetActive(true);
+
+        yield return new WaitForSecondsRealtime(powerTextDisplayDuration);
+
+        powerActivatedText.gameObject.SetActive(false);
+        powerActivatedText.color = baseColor;
+    }
 }

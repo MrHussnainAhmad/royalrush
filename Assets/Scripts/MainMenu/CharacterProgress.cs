@@ -111,4 +111,43 @@ public static class CharacterProgress
         PlayerPrefs.Save();
         return null;
     }
+
+    public static void ProcessDeprecatedCharacters(CharacterCatalog catalog)
+    {
+        if (catalog == null) return;
+
+        bool modifiedPrefs = false;
+
+        foreach (var depChar in catalog.DeprecatedCharacters)
+        {
+            string ownedKey = OwnedKeyPrefix + depChar.Id;
+            if (PlayerPrefs.GetInt(ownedKey, 0) == 1)
+            {
+                // Refund the player
+                if (depChar.RefundCurrency == CharacterPurchaseCurrency.Coins)
+                {
+                    CoinWallet.AddCoins(depChar.RefundPrice);
+                }
+                else if (depChar.RefundCurrency == CharacterPurchaseCurrency.MagicRune)
+                {
+                    MagicRuneInventory.Add(depChar.RefundPrice);
+                }
+
+                // Strip ownership
+                PlayerPrefs.DeleteKey(ownedKey);
+                modifiedPrefs = true;
+
+                // Unselect if this was their active character
+                if (SelectedId == depChar.Id)
+                {
+                    PlayerPrefs.DeleteKey(SelectedCharacterKey);
+                }
+            }
+        }
+
+        if (modifiedPrefs)
+        {
+            PlayerPrefs.Save();
+        }
+    }
 }

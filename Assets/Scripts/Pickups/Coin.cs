@@ -11,6 +11,10 @@ public class Coin : Pickup
     protected override void OnPickup()
     {
         int awardedCoins = coinAmount * PowerUpManager.CoinMultiplier;
+        if (GameManager.Instance != null && GameManager.Instance.ActiveCharacterPower == CharacterPower.DoubleCoins)
+        {
+            awardedCoins *= 2;
+        }
         scoreManager.IncreaseScore(awardedCoins);
         MissionSystem.Report(MissionMetric.CollectCoins, awardedCoins);
     }

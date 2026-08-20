@@ -1,0 +1,364 @@
+fileFormatVersion: 2
+guid: dd6e72483e1c60e43806672edcce188d
+ModelImporter:
+  serializedVersion: 24501
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 1
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 3
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton:
+    - name: RedKeep(Clone)
+      parentName: 
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeep
+      parentName: RedKeep(Clone)
+      position: {x: -1.9440556, y: 4.4252057, z: 1.9249816}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 468.32727, y: 322.52054, z: 306.65482}
+    - name: RedKeepSpires
+      parentName: RedKeep(Clone)
+      position: {x: 1.7059163, y: 2.050137, z: 1.424984}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire1
+      parentName: RedKeepSpires
+      position: {x: -0.40889752, y: 1.4898794, z: 0.47356245}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire2
+      parentName: RedKeepSpires
+      position: {x: -1.6088976, y: 1.4898794, z: 0.47356245}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire3
+      parentName: RedKeepSpires
+      position: {x: -2.8088973, y: 1.4898794, z: 0.47356245}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire4
+      parentName: RedKeepSpires
+      position: {x: -0.40889797, y: 1.4898794, z: -3.3235302}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire5
+      parentName: RedKeepSpires
+      position: {x: -1.6088979, y: 1.4898794, z: -3.3235302}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire6
+      parentName: RedKeepSpires
+      position: {x: -2.808898, y: 1.4898794, z: -3.3235302}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire7
+      parentName: RedKeepSpires
+      position: {x: -3.122683, y: 1.0750682, z: -0.8560568}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire8
+      parentName: RedKeepSpires
+      position: {x: -2.3844788, y: 1.0750682, z: -0.8560568}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire9
+      parentName: RedKeepSpires
+      position: {x: -1.5542778, y: 1.0750682, z: -0.8560568}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire10
+      parentName: RedKeepSpires
+      position: {x: -0.41255844, y: 1.0750682, z: -1.1386793}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire11
+      parentName: RedKeepSpires
+      position: {x: -3.122683, y: 1.0750682, z: -1.9939109}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire12
+      parentName: RedKeepSpires
+      position: {x: -2.3844788, y: 1.0750682, z: -1.9939109}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire13
+      parentName: RedKeepSpires
+      position: {x: -1.5542778, y: 1.0750682, z: -1.9939109}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSpire14
+      parentName: RedKeepSpires
+      position: {x: -0.41255844, y: 1.0750682, z: -1.7112886}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTowers
+      parentName: RedKeep(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSmallTowers1
+      parentName: RedKeepTowers
+      position: {x: 3.667847, y: 4.025142, z: 1.6816636}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSmallTowers2
+      parentName: RedKeepTowers
+      position: {x: 2.3400867, y: 4.025142, z: 1.8329971}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSmallTowers3
+      parentName: RedKeepTowers
+      position: {x: 4.565223, y: 4.025142, z: 0.67990917}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSmallTowers4
+      parentName: RedKeepTowers
+      position: {x: 3.667847, y: 4.025142, z: -1.6816636}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSmallTowers5
+      parentName: RedKeepTowers
+      position: {x: 2.3400867, y: 4.025142, z: -1.8329971}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepSmallTowers6
+      parentName: RedKeepTowers
+      position: {x: 4.565223, y: 4.025142, z: -0.67990917}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTallTower1
+      parentName: RedKeepTowers
+      position: {x: -2.2395117, y: 8.763896, z: 2.170438}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTallTower2
+      parentName: RedKeepTowers
+      position: {x: -2.239512, y: 8.763896, z: -2.1458986}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTallTower3
+      parentName: RedKeepTowers
+      position: {x: -7.7, y: 8.763896, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTallTower4
+      parentName: RedKeepTowers
+      position: {x: -6.568186, y: 8.763896, z: -1.094077}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTallTower5
+      parentName: RedKeepTowers
+      position: {x: 0.15163848, y: 7.4185905, z: 0.00000015258789}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTallTower6
+      parentName: RedKeepTowers
+      position: {x: 2.3400867, y: 5.988889, z: 1.8329971}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepTallTower7
+      parentName: RedKeepTowers
+      position: {x: 2.3400867, y: 5.988889, z: -1.832997}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepOpenTower1
+      parentName: RedKeepTowers
+      position: {x: -4.4940424, y: 4.4252057, z: 1.4249817}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepOpenTower2
+      parentName: RedKeepTowers
+      position: {x: -4.4940424, y: 4.4252057, z: -1.4249876}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepOpenTower3
+      parentName: RedKeepTowers
+      position: {x: -6.616863, y: 6.629726, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepBigTower1
+      parentName: RedKeepTowers
+      position: {x: -1.9503686, y: 9.109538, z: 2.7686076e-11}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepBigTower2
+      parentName: RedKeepTowers
+      position: {x: -6.705523, y: 7.7097173, z: 1.2700465}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepBigTower3
+      parentName: RedKeepTowers
+      position: {x: -5.3558106, y: 6.4118357, z: 2.7686076e-11}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWalls
+      parentName: RedKeep(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers1
+      parentName: RedKeepWalls
+      position: {x: -1.9440556, y: 4.4252057, z: 1.9249816}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers2
+      parentName: RedKeepWalls
+      position: {x: -1.9440551, y: 4.4252057, z: -1.9249874}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers3
+      parentName: RedKeepWalls
+      position: {x: -2.793816, y: 6.5118365, z: 1.4249817}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers4
+      parentName: RedKeepWalls
+      position: {x: -2.793816, y: 6.5118365, z: -1.3749877}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers5
+      parentName: RedKeepWalls
+      position: {x: -6.5918627, y: 6.581483, z: 0.000000114237814}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers6
+      parentName: RedKeepWalls
+      position: {x: -3.666516, y: 8.181483, z: -0.00000015258789}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers7
+      parentName: RedKeepWalls
+      position: {x: -2.2190523, y: 6.581483, z: 0.000000114237814}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers8
+      parentName: RedKeepWalls
+      position: {x: 1.7559156, y: 2.1501367, z: 2.4249756}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers9
+      parentName: RedKeepWalls
+      position: {x: 1.7559156, y: 2.1501367, z: -2.4249814}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers10
+      parentName: RedKeepWalls
+      position: {x: 0.74511695, y: 3.304329, z: 0.00000011423781}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: RedKeepWallToppers11
+      parentName: RedKeepWalls
+      position: {x: 0.74511695, y: 3.304329, z: 0.00000011423781}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: pCube1
+      parentName: RedKeep(Clone)
+      position: {x: -1.6034995, y: 0.00000061035155, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1579.9521, y: 1216.7954, z: 977.0283}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 1
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

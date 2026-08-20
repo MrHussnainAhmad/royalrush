@@ -99,6 +99,7 @@ MonoBehaviour:
   extraHeight: 2
   growSpeed: 10
   surpriseChance: 0.2
+  visualRoot: {fileID: 2836709449499767075}
 --- !u!1 &6668676226653494950
 GameObject:
   m_ObjectHideFlags: 0

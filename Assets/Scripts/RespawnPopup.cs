@@ -44,9 +44,12 @@ public sealed class RespawnPopup : MonoBehaviour
     {
         if (requiredRuneText != null)
         {
-            requiredRuneText.text = requiredRunes == 1
-                ? "RESPAWN COST: 1 MAGIC RUNE"
-                : $"RESPAWN COST: {requiredRunes:N0} MAGIC RUNES";
+            if (requiredRunes == 0)
+                requiredRuneText.text = "FREE RESPAWN!";
+            else
+                requiredRuneText.text = requiredRunes == 1
+                    ? "RESPAWN COST: 1 MAGIC RUNE"
+                    : $"RESPAWN COST: {requiredRunes:N0} MAGIC RUNES";
         }
 
         if (availableRuneText != null)

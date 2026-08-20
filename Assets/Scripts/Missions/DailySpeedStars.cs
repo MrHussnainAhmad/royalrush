@@ -24,7 +24,12 @@ public static class DailySpeedStars
 
     public static int GetDisplayedCount(int baseStars, int scoreMultiplier)
     {
-        return Mathf.Max(1, baseStars) * Mathf.Max(1, scoreMultiplier);
+        int adjustedBase = Mathf.Max(1, baseStars);
+        if (GameManager.Instance != null && GameManager.Instance.ActiveCharacterPower == CharacterPower.ScoreMultiplier)
+        {
+            adjustedBase *= 2;
+        }
+        return adjustedBase * Mathf.Max(1, scoreMultiplier);
     }
 
     public static bool TryAwardToday()

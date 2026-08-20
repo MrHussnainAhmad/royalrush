@@ -12,6 +12,10 @@ public sealed class SceneTransition : MonoBehaviour
     bool isTransitioning;
     Coroutine openingFadeRoutine;
 
+    // Optional condition evaluated before the fade-in starts.
+    // Return true when the external system is ready for the screen to become visible.
+    public static System.Func<bool> WaitCondition;
+
     public static bool IsTransitioning => instance != null && instance.isTransitioning;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -100,6 +104,16 @@ public sealed class SceneTransition : MonoBehaviour
         while (!loadOperation.isDone)
         {
             yield return null;
+        }
+
+        if (WaitCondition != null)
+        {
+            while (!WaitCondition())
+            {
+                yield return null;
+            }
+            // Clear the condition so it doesn't affect future scene loads.
+            WaitCondition = null;
         }
 
         yield return FadeTo(0f, fadeInDuration);

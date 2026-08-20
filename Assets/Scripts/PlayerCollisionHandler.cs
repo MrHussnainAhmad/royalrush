@@ -10,6 +10,7 @@ public class PlayerCollisionHandler : MonoBehaviour
     [SerializeField] float collisionCoolDown = 0.5f;
     [SerializeField] float adjustChangeMoveSpeed = -0.5f;
     [SerializeField, Min(0f)] float fenceRepeatHitWindow = 1f;
+    [SerializeField, Min(0f)] float normalFenceJumpClearanceHeight = 0.9f;
 
     float nextAllowedCollisionTime;
     float lastFenceStumbleTime = float.NegativeInfinity;
@@ -48,6 +49,26 @@ public class PlayerCollisionHandler : MonoBehaviour
             return false;
         }
 
+        // A physics callback is the authoritative proof that the player's
+        // collider touched a rock. Some rocks sit beside the outer lane and
+        // use a wide trigger, so their transform centre is intentionally
+        // outside the lane even when the trigger itself overlaps the player.
+        // Handle them before the centre-based lane filter below.
+        if (IsRockHazard(other))
+        {
+            if (PowerUpManager.IsFlashActive)
+            {
+                return false;
+            }
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.PlayerGameOver(
+                    GameManager.GameOverReason.Rock);
+            }
+            return true;
+        }
+
         // During a smooth lane change the capsule passes between lane centers.
         // Only the selected destination lane is authoritative for a hit. This
         // prevents the player from stumbling on the obstacle they have already
@@ -63,6 +84,18 @@ public class PlayerCollisionHandler : MonoBehaviour
             var surprise = hazardRoot.GetComponent<SurpriseFence>();
             bool isSurprise = surprise != null && surprise.IsSurprise;
 
+            // The player's full-height gameplay capsule intentionally remains
+            // enabled in the air for pickups and other hazards. Its lower edge
+            // can still overlap a low fence even when the visible character has
+            // clearly jumped it, so normal fences use jump clearance as the
+            // authoritative gameplay rule.
+            if (!isSurprise && playerController != null &&
+                playerController.HasJumpClearance(
+                    normalFenceJumpClearanceHeight))
+            {
+                return false;
+            }
+
             bool hit = HandleFenceObstacleHit(isSurprise);
             
             // Only disable colliders for normal fences so player passes through.
@@ -73,20 +106,6 @@ public class PlayerCollisionHandler : MonoBehaviour
                 foreach (var c in cols) c.enabled = false;
             }
             return hit;
-        }
-
-        if (IsRockHazard(other))
-        {
-            if (!CanProcessObstacleHit())
-            {
-                return false;
-            }
-            
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.PlayerGameOver(GameManager.GameOverReason.Rock);
-            }
-            return true;
         }
 
         bool rockHit = HandleIncomingObstacleHit();

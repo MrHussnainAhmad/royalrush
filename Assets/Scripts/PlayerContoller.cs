@@ -11,19 +11,22 @@ public class PlayerContoller : MonoBehaviour
         Slide
     }
 
-    static readonly int JumpState = Animator.StringToHash("Base Layer.jump");
+    static readonly int JumpState = Animator.StringToHash("Base Layer.Jump");
     static readonly int SlideState = Animator.StringToHash("Base Layer.slide");
     static readonly int RunState = Animator.StringToHash("Base Layer.Run");
-    static readonly int StumbleBackwardsState =
-        Animator.StringToHash("Base Layer.StumbleBackwards");
+    static readonly int StumbleState =
+        Animator.StringToHash("Base Layer.mixamo");
     static readonly int FallFlatState =
         Animator.StringToHash("Base Layer.FallFlat");
+    static readonly int MenuIdleState =
+        Animator.StringToHash("Base Layer.MenuIdle");
 
     Vector2 movement;
     Vector2 touchStartPosition;
     Rigidbody rigidbody;
     Animator animator;
     CapsuleCollider capsuleCollider;
+    LevelGenerator levelGenerator;
     Transform characterVisual;
     Transform animatedVisualRoot;
     Vector3 animatedVisualBaseLocalPosition;
@@ -85,11 +88,13 @@ public class PlayerContoller : MonoBehaviour
     [SerializeField, Min(0.01f)] float laneLeanSmoothTime = 0.065f;
 
     [Header("Jump")]
-    [SerializeField] float jumpHeight = 1.8f;
-    [SerializeField] float jumpDuration = 0.5f;
+    [SerializeField] float jumpHeight = 1.5f;
+    [SerializeField, Min(0.01f)] float jumpTravelDistance = 6f;
+    [SerializeField] float jumpDuration = 0.4f;
     [SerializeField, Min(0.01f)] float jumpAnimationSpeedMultiplier = 1.3f;
-    [SerializeField] float superBootJumpHeight = 3.5f;
-    [SerializeField] float superBootJumpDuration = 0.9f;
+    [SerializeField] float superBootJumpHeight = 2.2f;
+    [SerializeField, Min(0.01f)] float superBootJumpTravelDistance = 9.5f;
+    [SerializeField] float superBootJumpDuration = 0.6333333f;
 
     [Header("Slide")]
     [Tooltip("Safety fallback used only if the Animator cannot enter the slide state.")]
@@ -132,6 +137,7 @@ public class PlayerContoller : MonoBehaviour
         rigidbody = GetComponent<Rigidbody>();
         animator = GetComponentInChildren<Animator>();
         capsuleCollider = GetComponent<CapsuleCollider>();
+        levelGenerator = FindAnyObjectByType<LevelGenerator>();
 
         if (animator != null)
         {
@@ -188,6 +194,53 @@ public class PlayerContoller : MonoBehaviour
         float laneWidth = Mathf.Max(0.01f, Mathf.Abs(xClamp));
         targetLane = Mathf.Clamp(Mathf.RoundToInt(startPosition.x / laneWidth), -1, 1);
         laneTargetX = targetLane * laneWidth;
+
+        PrepareRunningPresentation();
+    }
+
+    /// <summary>
+    /// Keeps the runner visibly moving while Main is paused behind its scene
+    /// transition. Input and Rigidbody movement remain disabled.
+    /// </summary>
+    public void PrepareRunningPresentation()
+    {
+        if (animator == null || !hasRunState)
+        {
+            return;
+        }
+
+        stabilizeVisualRoot = true;
+        animator.applyRootMotion = false;
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        animator.speed = animatorBaseSpeed;
+        animator.ResetTrigger("Hit");
+        animator.ResetTrigger("Jump");
+        animator.Play(RunState, 0, 0f);
+        animator.Update(0f);
+    }
+
+    /// <summary>
+    /// Restores gameplay animation timing without restarting the Run state, so
+    /// gaining control feels continuous instead of producing a visible pause.
+    /// </summary>
+    public void BeginGameplayControl()
+    {
+        if (animator == null)
+        {
+            return;
+        }
+
+        animator.applyRootMotion = animatorBaseApplyRootMotion;
+        animator.updateMode = animatorBaseUpdateMode;
+        animator.speed = animatorBaseSpeed;
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        if (hasRunState && state.fullPathHash != RunState &&
+            !animator.IsInTransition(0))
+        {
+            animator.Play(RunState, 0, 0f);
+            animator.Update(0f);
+        }
     }
 
     void OnDisable()
@@ -246,13 +299,26 @@ public class PlayerContoller : MonoBehaviour
 
     void LateUpdate()
     {
-        if (animator != null && !stabilizeVisualRoot)
+        if (animator != null)
         {
             AnimatorStateInfo info = animator.GetCurrentAnimatorStateInfo(0);
-            if (info.fullPathHash == RunState || info.fullPathHash == JumpState || info.fullPathHash == SlideState)
+            
+            if (!stabilizeVisualRoot)
             {
-                stabilizeVisualRoot = true;
-                animator.applyRootMotion = animatorBaseApplyRootMotion;
+                if (info.fullPathHash == RunState || info.fullPathHash == JumpState || info.fullPathHash == SlideState)
+                {
+                    stabilizeVisualRoot = true;
+                    animator.applyRootMotion = animatorBaseApplyRootMotion;
+                }
+            }
+
+            if (info.fullPathHash == StumbleState && !animator.IsInTransition(0))
+            {
+                if (info.normalizedTime >= 1f && hasRunState)
+                {
+                    animator.CrossFadeInFixedTime(RunState, 0.08f, 0, 0f);
+                    animator.updateMode = animatorBaseUpdateMode;
+                }
             }
         }
 
@@ -470,7 +536,18 @@ public class PlayerContoller : MonoBehaviour
         jumpElapsed = 0f;
         isSuperBootJump = PowerUpManager.IsSuperBootActive;
         currentJumpHeight = isSuperBootJump ? superBootJumpHeight : jumpHeight;
-        currentJumpDuration = isSuperBootJump ? superBootJumpDuration : jumpDuration;
+        float fallbackDuration = isSuperBootJump
+            ? superBootJumpDuration
+            : jumpDuration;
+        float travelDistance = isSuperBootJump
+            ? superBootJumpTravelDistance
+            : jumpTravelDistance;
+        float trackSpeed = levelGenerator != null
+            ? levelGenerator.MoveSpeed
+            : 0f;
+        currentJumpDuration = trackSpeed > 0.01f
+            ? travelDistance / trackSpeed
+            : fallbackDuration;
 
         airbornePickupScanElapsed = airbornePickupScanInterval;
         groundHeight = rigidbody.position.y;
@@ -502,6 +579,17 @@ public class PlayerContoller : MonoBehaviour
             (1f - normalizedProgress);
     }
 
+    public bool HasJumpClearance(float minimumHeightAboveGround)
+    {
+        if (!isJumping || rigidbody == null)
+        {
+            return false;
+        }
+
+        float heightAboveGround = rigidbody.position.y - groundHeight;
+        return heightAboveGround >= Mathf.Max(0f, minimumHeightAboveGround);
+    }
+
     void RestoreAnimatorPlaybackSpeed()
     {
         if (animator != null)
@@ -522,7 +610,7 @@ public class PlayerContoller : MonoBehaviour
 
     public bool PlayRockStumble()
     {
-        return PlayUnscaledReaction(StumbleBackwardsState, "StumbleBackwards",
+        return PlayUnscaledReaction(StumbleState, "mixamo",
             rockStumbleApplyRootMotion, rockStumbleUpdateMode,
             rockStumblePlaybackSpeed, rockStumbleCrossFadeDuration);
     }
@@ -532,6 +620,38 @@ public class PlayerContoller : MonoBehaviour
         return PlayUnscaledReaction(FallFlatState, "FallFlat",
             fenceFallFlatApplyRootMotion, fenceFallFlatUpdateMode,
             fenceFallFlatPlaybackSpeed, fenceFallFlatCrossFadeDuration);
+    }
+
+    /// <summary>
+    /// Transitions the character to the idle animation while the respawn
+    /// popup is on screen. Runs in UnscaledTime so it plays at timeScale 0.
+    /// Call ResetAfterRespawn() when the player chooses to continue.
+    /// </summary>
+    public void PlayDeathIdle()
+    {
+        if (animator == null)
+        {
+            return;
+        }
+
+        // Restore animator to normal settings first, then switch to idle.
+        // Keep UnscaledTime so the animation plays while timeScale == 0.
+        animator.applyRootMotion = false;
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        animator.speed = animatorBaseSpeed;
+        animator.ResetTrigger("Hit");
+        animator.ResetTrigger("Jump");
+        stabilizeVisualRoot = true;
+
+        if (animator.HasState(0, MenuIdleState))
+        {
+            animator.CrossFadeInFixedTime("MenuIdle", 0.25f, 0, 0f);
+        }
+        else
+        {
+            // Fallback: just stop on whatever frame the stumble ended.
+            animator.speed = 0f;
+        }
     }
 
     bool PlayUnscaledReaction(int stateHash, string shortName, bool applyRootMotion,
@@ -692,10 +812,16 @@ public class PlayerContoller : MonoBehaviour
             {
                 slideAnimationStarted = true;
 
-                // Let the non-looping clip reach Point C. Ending it with the old
-                // one-second timer cut it slightly early, and cross-fading from
-                // that pose made the runner appear to jump back to Point B.
-                if (slideState.normalizedTime < 1f)
+                // Non-looping clip: wait for it to reach its natural end.
+                // Looping clip: normalizedTime wraps and never reaches 1, so
+                // fall through immediately to the slideDuration timer below
+                // to prevent the player being stuck sliding forever.
+                bool nonLoopingAndDone = !slideState.loop &&
+                    slideState.normalizedTime >= 1f;
+                bool timerExpired = slideElapsed >=
+                    Mathf.Max(0.05f, slideDuration);
+
+                if (!nonLoopingAndDone && !timerExpired)
                 {
                     return;
                 }
@@ -734,8 +860,8 @@ public class PlayerContoller : MonoBehaviour
 
         if (isJumping && hasJumpState)
         {
-            float normalizedJumpTime = jumpDuration > 0f
-                ? Mathf.Clamp01(jumpElapsed / jumpDuration)
+            float normalizedJumpTime = currentJumpDuration > 0f
+                ? Mathf.Clamp01(jumpElapsed / currentJumpDuration)
                 : 0f;
             animator.CrossFadeInFixedTime(JumpState, 0.04f, 0,
                 normalizedJumpTime);
