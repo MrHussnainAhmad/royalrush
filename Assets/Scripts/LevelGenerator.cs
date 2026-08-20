@@ -44,6 +44,16 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField, Range(0.05f, 1f)] float nonCheckpointChunkWeight = 0.2f;
     [SerializeField, Min(1)] int normalChunksBetweenNonCheckpointChunks = 4;
 
+    [Header("Progressive Difficulty")]
+    [SerializeField, Range(1, 8)] int maximumDifficultyStage = 5;
+    [SerializeField, Range(0f, 1f)] float startingFenceSpawnChance = 0.42f;
+    [SerializeField, Range(0f, 0.3f)] float fenceChancePerStage = 0.12f;
+    [SerializeField, Range(0f, 1f)] float maximumFenceSpawnChance = 0.9f;
+    [SerializeField, Min(1)] int surpriseFenceUnlockStage = 2;
+    [SerializeField, Range(0f, 0.2f)] float surpriseChancePerStage = 0.05f;
+    [SerializeField, Range(0f, 1f)] float maximumSurpriseFenceChance = 0.2f;
+    [SerializeField, Min(1f)] float absoluteMaximumMoveSpeed = 22f;
+
     [Header("Streaming")]
     [Tooltip("Minimum road distance kept ready in front of the camera.")]
     [SerializeField, Min(120f)] float minimumPreparedDistance = 340f;
@@ -56,6 +66,8 @@ public class LevelGenerator : MonoBehaviour
     [Tooltip("Only existing lights this close to the camera remain enabled. " +
         "This keeps light count intact while avoiding distant light cost.")]
     [SerializeField, Min(8f)] float lightActivationDistance = 32f;
+    [SerializeField, Range(2, 16)] int maximumActiveChunkLights = 8;
+    [SerializeField, Range(0.02f, 0.25f)] float lightRefreshInterval = 0.08f;
     [SerializeField, Min(40f)] float minimumPhysicsPreparationDistance = 100f;
     [SerializeField, Min(1f)] float physicsLookAheadSeconds = 2f;
     [SerializeField, Min(60f)] float minimumContentPreparationDistance = 140f;
@@ -95,6 +107,9 @@ public class LevelGenerator : MonoBehaviour
     float currentMoveSpeed;
     float currentMaxMoveSpeed;
     bool speedInitialized;
+    int completedCheckpoints;
+    float nextLightRefreshTime;
+    readonly List<Light> lightCandidates = new List<Light>(24);
     Vector3 gravityBeforeRun;
     bool gravityInitialized;
 
@@ -171,6 +186,44 @@ public class LevelGenerator : MonoBehaviour
 
     public float MoveSpeed => (speedInitialized ? currentMoveSpeed : moveSpeed) *
         powerSpeedMultiplier;
+    public int DifficultyStage => Mathf.Clamp(completedCheckpoints, 0,
+        Mathf.Max(1, maximumDifficultyStage));
+    public int MaximumFencesPerChunk => GetMaximumFencesForStage(
+        DifficultyStage);
+    public float FenceSpawnChance => CalculateFenceSpawnChance(
+        DifficultyStage, startingFenceSpawnChance, fenceChancePerStage,
+        maximumFenceSpawnChance);
+    public float SurpriseFenceChance => CalculateSurpriseFenceChance(
+        DifficultyStage, surpriseFenceUnlockStage, surpriseChancePerStage,
+        maximumSurpriseFenceChance);
+
+    public static int GetMaximumFencesForStage(int stage)
+    {
+        return Mathf.Max(0, stage) < 2 ? 1 : 2;
+    }
+
+    public static float CalculateFenceSpawnChance(int stage, float startChance,
+        float chancePerStage, float maximumChance)
+    {
+        return Mathf.Clamp(Mathf.Max(0f, startChance) +
+            Mathf.Max(0, stage) * Mathf.Max(0f, chancePerStage), 0f,
+            Mathf.Clamp01(maximumChance));
+    }
+
+    public static float CalculateSurpriseFenceChance(int stage,
+        int unlockStage, float chancePerStage, float maximumChance)
+    {
+        int safeStage = Mathf.Max(0, stage);
+        int safeUnlockStage = Mathf.Max(1, unlockStage);
+        if (safeStage < safeUnlockStage)
+        {
+            return 0f;
+        }
+
+        return Mathf.Min(Mathf.Clamp01(maximumChance),
+            (safeStage - safeUnlockStage + 1) *
+            Mathf.Max(0f, chancePerStage));
+    }
 
     public float PreparedTrackFrontierZ
     {
@@ -282,7 +335,12 @@ public class LevelGenerator : MonoBehaviour
 
     public void AdvanceCheckpointSpeed(float speedAmount)
     {
-        currentMaxMoveSpeed += speedAmount;
+        completedCheckpoints = Mathf.Min(completedCheckpoints + 1,
+            Mathf.Max(1, maximumDifficultyStage));
+        float dailyAdjustedMaximum = absoluteMaximumMoveSpeed +
+            DailySpeedStars.SpeedBonus;
+        currentMaxMoveSpeed = Mathf.Min(currentMaxMoveSpeed + speedAmount,
+            dailyAdjustedMaximum);
         SetChunkSpeed(currentMaxMoveSpeed);
         cameraController.PlayCheckpointPullback();
     }
@@ -410,7 +468,7 @@ public class LevelGenerator : MonoBehaviour
         SetChunkCollidersNear(state,
             IsChunkWithinForwardDistance(state, cameraPositionZ,
                 GetPhysicsPreparationDistance()), true);
-        UpdateChunkLights(state, cameraPositionZ, true);
+        DisableChunkLights(state);
     }
 
     GameObject GetChunk(GameObject chunkPrefab, Vector3 spawnPosition)
@@ -837,6 +895,7 @@ public class LevelGenerator : MonoBehaviour
         float cameraPositionZ = GetCameraPositionZ();
         float rendererThresholdZ = cameraPositionZ + visualActivationDistance;
         float physicsThresholdZ = cameraPositionZ + GetPhysicsPreparationDistance();
+        bool refreshLights = Time.unscaledTime >= nextLightRefreshTime;
 
         for (int i = 0; i < Chunks.Count; i++)
         {
@@ -848,7 +907,13 @@ public class LevelGenerator : MonoBehaviour
             SetChunkCollidersNear(state,
                 state.Transform.position.z - state.BackExtent <=
                     physicsThresholdZ, false);
-            UpdateChunkLights(state, cameraPositionZ, false);
+        }
+
+        if (refreshLights)
+        {
+            nextLightRefreshTime = Time.unscaledTime +
+                Mathf.Max(0.02f, lightRefreshInterval);
+            RefreshChunkLights(cameraPositionZ);
         }
     }
 
@@ -930,25 +995,56 @@ public class LevelGenerator : MonoBehaviour
             cameraPositionZ + distance;
     }
 
-    void UpdateChunkLights(ChunkRuntimeState state, float cameraPositionZ,
-        bool force)
+    void RefreshChunkLights(float cameraPositionZ)
     {
+        lightCandidates.Clear();
         float activeDistance = Mathf.Max(8f, lightActivationDistance);
-        for (int i = 0; i < state.Lights.Length; i++)
-        {
-            Light chunkLight = state.Lights[i];
-            if (chunkLight == null)
-            {
-                continue;
-            }
 
-            bool shouldBeEnabled = state.DefaultLightStates[i] &&
-                Mathf.Abs(chunkLight.transform.position.z - cameraPositionZ) <=
-                    activeDistance;
-            if (force || chunkLight.enabled != shouldBeEnabled)
+        for (int chunkIndex = 0; chunkIndex < Chunks.Count; chunkIndex++)
+        {
+            ChunkRuntimeState state = GetChunkRuntimeState(Chunks[chunkIndex]);
+            for (int lightIndex = 0; lightIndex < state.Lights.Length;
+                 lightIndex++)
             {
-                chunkLight.enabled = shouldBeEnabled;
+                Light chunkLight = state.Lights[lightIndex];
+                if (chunkLight == null)
+                {
+                    continue;
+                }
+
+                chunkLight.enabled = false;
+                if (!state.DefaultLightStates[lightIndex] ||
+                    Mathf.Abs(chunkLight.transform.position.z -
+                        cameraPositionZ) > activeDistance)
+                {
+                    continue;
+                }
+
+                int insertionIndex = lightCandidates.Count;
+                lightCandidates.Add(chunkLight);
+                float candidateDistance = Mathf.Abs(
+                    chunkLight.transform.position.z - cameraPositionZ);
+                while (insertionIndex > 0)
+                {
+                    Light previous = lightCandidates[insertionIndex - 1];
+                    float previousDistance = Mathf.Abs(
+                        previous.transform.position.z - cameraPositionZ);
+                    if (previousDistance <= candidateDistance)
+                    {
+                        break;
+                    }
+
+                    lightCandidates[insertionIndex] = previous;
+                    insertionIndex--;
+                }
+                lightCandidates[insertionIndex] = chunkLight;
             }
+        }
+
+        int lightBudget = Mathf.Max(2, maximumActiveChunkLights);
+        for (int i = 0; i < lightCandidates.Count && i < lightBudget; i++)
+        {
+            lightCandidates[i].enabled = true;
         }
     }
 

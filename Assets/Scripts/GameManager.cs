@@ -1301,15 +1301,7 @@ public class GameManager : MonoBehaviour
 
     string GetPowerDisplayName(CharacterPower power)
     {
-        switch (power)
-        {
-            case CharacterPower.FreeRespawn: return "Rebirth";
-            case CharacterPower.DoubleCoins: return "Harvestor";
-            case CharacterPower.ScoreMultiplier: return "Super Speed";
-            case CharacterPower.ShieldBoost: return "Super Shield";
-            case CharacterPower.MagnetBoost: return "Collector";
-            default: return power.ToString();
-        }
+        return CharacterPowerDetails.GetDisplayName(power);
     }
 
     IEnumerator ShowPowerActivatedText(string characterName, CharacterPower power)

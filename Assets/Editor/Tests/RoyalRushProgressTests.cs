@@ -102,6 +102,39 @@ public sealed class RoyalRushProgressTests
             Is.EqualTo(expectedHeight).Within(0.0001f));
     }
 
+    [TestCase(0, 1, 0.42f, 0f)]
+    [TestCase(1, 1, 0.54f, 0f)]
+    [TestCase(2, 2, 0.66f, 0.05f)]
+    [TestCase(5, 2, 0.9f, 0.2f)]
+    public void ProgressiveDifficultyRampsWithoutRemovingSafeLane(int stage,
+        int expectedMaximumFences, float expectedFenceChance,
+        float expectedSurpriseChance)
+    {
+        Assert.That(LevelGenerator.GetMaximumFencesForStage(stage),
+            Is.EqualTo(expectedMaximumFences));
+        Assert.That(LevelGenerator.CalculateFenceSpawnChance(stage, 0.42f,
+            0.12f, 0.9f), Is.EqualTo(expectedFenceChance).Within(0.0001f));
+        Assert.That(LevelGenerator.CalculateSurpriseFenceChance(stage, 2,
+            0.05f, 0.2f),
+            Is.EqualTo(expectedSurpriseChance).Within(0.0001f));
+        Assert.That(expectedMaximumFences, Is.LessThan(3));
+    }
+
+    [TestCase(CharacterPower.FreeRespawn,
+        "FIRST RESPAWN COSTS 0 MAGIC RUNES")]
+    [TestCase(CharacterPower.DoubleCoins,
+        "EVERY COLLECTED COIN IS WORTH 2X")]
+    [TestCase(CharacterPower.ShieldBoost,
+        "FLASH SHIELD LASTS 2X LONGER")]
+    [TestCase(CharacterPower.MagnetBoost,
+        "MAGNET POWER LASTS 2X LONGER")]
+    public void CharacterPowerDescriptionsStateExactBenefit(
+        CharacterPower power, string expectedBenefit)
+    {
+        Assert.That(CharacterPowerDetails.GetExactBenefit(power),
+            Is.EqualTo(expectedBenefit));
+    }
+
     [TestCase(0f, 0f, 0f, true)]
     [TestCase(0.7f, 1.6f, 2f, true)]
     [TestCase(0.71f, 1.6f, 2f, false)]

@@ -17,6 +17,40 @@ public enum CharacterPower
     MagnetBoost = 5
 }
 
+public static class CharacterPowerDetails
+{
+    public static string GetDisplayName(CharacterPower power)
+    {
+        return power switch
+        {
+            CharacterPower.FreeRespawn => "Rebirth",
+            CharacterPower.DoubleCoins => "Harvester",
+            CharacterPower.ScoreMultiplier => "Royal Momentum",
+            CharacterPower.ShieldBoost => "Super Shield",
+            CharacterPower.MagnetBoost => "Collector",
+            _ => "Standard Runner"
+        };
+    }
+
+    public static string GetExactBenefit(CharacterPower power)
+    {
+        return power switch
+        {
+            CharacterPower.FreeRespawn =>
+                "FIRST RESPAWN COSTS 0 MAGIC RUNES",
+            CharacterPower.DoubleCoins =>
+                "EVERY COLLECTED COIN IS WORTH 2X",
+            CharacterPower.ScoreMultiplier =>
+                "DAILY STAR SCORE IS WORTH 2X",
+            CharacterPower.ShieldBoost =>
+                "FLASH SHIELD LASTS 2X LONGER",
+            CharacterPower.MagnetBoost =>
+                "MAGNET POWER LASTS 2X LONGER",
+            _ => "NO PASSIVE POWER"
+        };
+    }
+}
+
 [Serializable]
 public struct DeprecatedCharacter
 {

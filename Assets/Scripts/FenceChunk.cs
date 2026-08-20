@@ -108,9 +108,25 @@ public class FenceChunk : MonoBehaviour
             // zero-fence roll followed by a failed coin roll made the whole
             // tunnel look empty, so reserve at least one lane for a fence and
             // leave the remaining lanes available for an apple and coin line.
-            fencesToSpawn = isRoofedChunk
-                ? 1
-                : Random.Range(0, lanes.Length);
+            if (isRoofedChunk)
+            {
+                fencesToSpawn = 1;
+            }
+            else
+            {
+                float fenceChance = levelGenerator != null
+                    ? levelGenerator.FenceSpawnChance
+                    : 0.7f;
+                int maximumFences = levelGenerator != null
+                    ? levelGenerator.MaximumFencesPerChunk
+                    : Mathf.Max(1, lanes.Length - 1);
+                maximumFences = Mathf.Clamp(maximumFences, 1,
+                    Mathf.Max(1, lanes.Length - 1));
+                if (Random.value <= fenceChance)
+                {
+                    fencesToSpawn = Random.Range(1, maximumFences + 1);
+                }
+            }
         }
 
         for (int i = 0; i < fencesToSpawn; i++)
@@ -118,8 +134,17 @@ public class FenceChunk : MonoBehaviour
             if (availableLanes.Count <= 0) break;
             int selectedLane = SelectLane();
             Vector3 spawnPosition = new Vector3(lanes[selectedLane], transform.position.y, transform.position.z);
-            RuntimeObjectPool.Spawn(FencePrefab, spawnPosition,
-                Quaternion.identity, RuntimeContentRoot);
+            GameObject fence = RuntimeObjectPool.Spawn(FencePrefab,
+                spawnPosition, Quaternion.identity, RuntimeContentRoot);
+            SurpriseFence surpriseFence = fence != null
+                ? fence.GetComponent<SurpriseFence>()
+                : null;
+            if (surpriseFence != null)
+            {
+                surpriseFence.ConfigureSurpriseChance(levelGenerator != null
+                    ? levelGenerator.SurpriseFenceChance
+                    : 0f);
+            }
             yield return null;
         }
 

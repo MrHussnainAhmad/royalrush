@@ -27,6 +27,7 @@ public sealed class CharacterGalleryPanel : MonoBehaviour,
     TMP_Text characterCountText;
     TMP_Text coinBalanceText;
     TMP_Text ownershipText;
+    TMP_Text powerBenefitText;
     TMP_Text feedbackText;
     TMP_Text actionButtonText;
     RectTransform safeAreaRoot;
@@ -422,15 +423,24 @@ public sealed class CharacterGalleryPanel : MonoBehaviour,
         feedbackText = CreateText("Status Message", dock,
             "PURCHASE ONCE. KEEP FOREVER.", 22f, textTemplate,
             TextAlignmentOptions.Center);
-        SetAnchoredRect(feedbackText.rectTransform, new Vector2(0.08f, 0.73f),
-            new Vector2(0.92f, 0.94f), Vector2.zero, Vector2.zero);
+        SetAnchoredRect(feedbackText.rectTransform, new Vector2(0.08f, 0.6f),
+            new Vector2(0.92f, 0.75f), Vector2.zero, Vector2.zero);
         feedbackText.color = new Color(0.84f, 0.75f, 0.9f, 1f);
+
+        powerBenefitText = CreateText("Power Benefit", dock,
+            string.Empty, 18f, textTemplate, TextAlignmentOptions.Center);
+        SetAnchoredRect(powerBenefitText.rectTransform,
+            new Vector2(0.06f, 0.76f), new Vector2(0.94f, 0.96f),
+            Vector2.zero, Vector2.zero);
+        powerBenefitText.fontStyle = FontStyles.Bold;
+        powerBenefitText.textWrappingMode = TextWrappingModes.NoWrap;
+        powerBenefitText.overflowMode = TextOverflowModes.Truncate;
 
         actionButton = CreateButton("Character Action", dock, string.Empty, 36f,
             textTemplate, buttonSprite, RoyalPurple);
         actionButtonImage = actionButton.targetGraphic as Image;
         SetAnchoredRect(actionButton.GetComponent<RectTransform>(),
-            new Vector2(0.12f, 0.09f), new Vector2(0.88f, 0.7f),
+            new Vector2(0.12f, 0.07f), new Vector2(0.88f, 0.57f),
             Vector2.zero, Vector2.zero);
         actionButtonText = actionButton.GetComponentInChildren<TMP_Text>();
         actionButtonText.color = Color.white;
@@ -444,7 +454,11 @@ public sealed class CharacterGalleryPanel : MonoBehaviour,
     {
         // Keep the preview crisp on modern phones without rendering it at the
         // full native resolution of high-DPI devices.
-        int textureWidth = Mathf.Clamp(Screen.width, 640, 1024);
+        int maximumPreviewWidth = GameSettings.IsMemoryConstrainedDevice
+            ? 768
+            : 1024;
+        int textureWidth = Mathf.Clamp(Screen.width, 640,
+            maximumPreviewWidth);
         int textureHeight = Mathf.RoundToInt(textureWidth * 1.25f);
         previewTexture = new RenderTexture(textureWidth, textureHeight, 16,
             RenderTextureFormat.ARGB32)
@@ -621,6 +635,18 @@ public sealed class CharacterGalleryPanel : MonoBehaviour,
         }
 
         CharacterDefinition character = characters[currentIndex];
+        if (powerBenefitText != null)
+        {
+            bool hasPower = character.Power != CharacterPower.None;
+            powerBenefitText.text = hasPower
+                ? $"{CharacterPowerDetails.GetDisplayName(character.Power).ToUpperInvariant()}  •  " +
+                  CharacterPowerDetails.GetExactBenefit(character.Power)
+                : CharacterPowerDetails.GetExactBenefit(character.Power);
+            powerBenefitText.color = hasPower
+                ? new Color(0.42f, 0.86f, 1f, 1f)
+                : new Color(0.62f, 0.58f, 0.68f, 1f);
+        }
+
         if (coinBalanceText != null)
         {
             coinBalanceText.text = character.UsesMagicRunes

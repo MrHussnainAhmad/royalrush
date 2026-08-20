@@ -3623,12 +3623,22 @@ MonoBehaviour:
   baseGravityZ: -9.81
   nonCheckpointChunkWeight: 0.2
   normalChunksBetweenNonCheckpointChunks: 4
+  maximumDifficultyStage: 5
+  startingFenceSpawnChance: 0.42
+  fenceChancePerStage: 0.12
+  maximumFenceSpawnChance: 0.9
+  surpriseFenceUnlockStage: 2
+  surpriseChancePerStage: 0.05
+  maximumSurpriseFenceChance: 0.2
+  absoluteMaximumMoveSpeed: 22
   minimumPreparedDistance: 285
   speedLookAheadSeconds: 6
   maximumActiveChunks: 44
   chunksPreparedPerFrame: 1
   visualActivationDistance: 160
   lightActivationDistance: 32
+  maximumActiveChunkLights: 8
+  lightRefreshInterval: 0.08
   minimumPhysicsPreparationDistance: 100
   physicsLookAheadSeconds: 2
   minimumContentPreparationDistance: 140

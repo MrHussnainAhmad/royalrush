@@ -14,6 +14,7 @@ public class SurpriseFence : MonoBehaviour
     bool triggered;
     Vector3 originalVisualScale;
     Vector3 targetVisualScale;
+    float runtimeSurpriseChance = -1f;
 
     public bool IsSurprise => isSurprise;
 
@@ -23,8 +24,7 @@ public class SurpriseFence : MonoBehaviour
         var colliders = GetComponentsInChildren<Collider>(true);
         foreach (var col in colliders) col.enabled = true;
 
-        // Only a random few fences become surprise fences.
-        isSurprise = Random.value <= surpriseChance;
+        RollSurpriseState();
         triggered = false;
         
         ResolveVisualRoot();
@@ -53,6 +53,29 @@ public class SurpriseFence : MonoBehaviour
         {
             visualRoot.localScale = originalVisualScale;
         }
+
+        runtimeSurpriseChance = -1f;
+    }
+
+    public void ConfigureSurpriseChance(float chance)
+    {
+        runtimeSurpriseChance = Mathf.Clamp01(chance);
+        RollSurpriseState();
+        triggered = false;
+
+        if (isSurprise && playerTransform == null)
+        {
+            PlayerContoller player = FindAnyObjectByType<PlayerContoller>();
+            playerTransform = player != null ? player.transform : null;
+        }
+    }
+
+    void RollSurpriseState()
+    {
+        float chance = runtimeSurpriseChance >= 0f
+            ? runtimeSurpriseChance
+            : surpriseChance;
+        isSurprise = Random.value <= Mathf.Clamp01(chance);
     }
 
     void Update()

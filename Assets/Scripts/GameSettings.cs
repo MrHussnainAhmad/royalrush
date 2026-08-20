@@ -16,6 +16,16 @@ public static class GameSettings
         PlayerPrefs.GetFloat(FpsPreferenceKey, DefaultFpsPreference));
 
     public static int TargetFrameRate => GetTargetFrameRate(FpsPreference);
+    public static bool IsMemoryConstrainedDevice
+    {
+        get
+        {
+            int systemMemory = SystemInfo.systemMemorySize;
+            int graphicsMemory = SystemInfo.graphicsMemorySize;
+            return (systemMemory > 0 && systemMemory <= 4096) ||
+                   (graphicsMemory > 0 && graphicsMemory <= 1024);
+        }
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void ApplySavedSettings()
@@ -107,6 +117,8 @@ sealed class AdaptiveMobileQuality : MonoBehaviour
     const float ScaleChangeCooldown = 2.5f;
     const int SlowEvaluationsRequired = 2;
     const int FastEvaluationsRequired = 4;
+    const int FallbackEvaluationsRequired = 4;
+    const int RecoveryEvaluationsRequired = 15;
 
     UniversalRenderPipelineAsset pipelineAsset;
     float smoothedFrameTime = 1f / 60f;
@@ -114,6 +126,9 @@ sealed class AdaptiveMobileQuality : MonoBehaviour
     float scaleChangeCooldown;
     int slowEvaluationCount;
     int fastEvaluationCount;
+    int fallbackEvaluationCount;
+    int recoveryEvaluationCount;
+    bool usingFrameRateFallback;
 
     void Start()
     {
@@ -126,7 +141,7 @@ sealed class AdaptiveMobileQuality : MonoBehaviour
             return;
         }
 
-        ApplyRenderScale(IsMemoryConstrainedDevice()
+        ApplyRenderScale(GameSettings.IsMemoryConstrainedDevice
             ? LowMemoryStartingRenderScale
             : StartingRenderScale);
     }
@@ -149,6 +164,23 @@ sealed class AdaptiveMobileQuality : MonoBehaviour
         }
 
         evaluationTimer = 0f;
+
+        if (usingFrameRateFallback)
+        {
+            bool stableAtThirty = smoothedFrameTime <= 1f / 28f;
+            recoveryEvaluationCount = stableAtThirty
+                ? recoveryEvaluationCount + 1
+                : 0;
+            if (recoveryEvaluationCount >= RecoveryEvaluationsRequired)
+            {
+                usingFrameRateFallback = false;
+                recoveryEvaluationCount = 0;
+                fallbackEvaluationCount = 0;
+                Application.targetFrameRate = GameSettings.TargetFrameRate;
+            }
+            return;
+        }
+
         float nextRenderScale = pipelineAsset.renderScale;
         float targetFrameRate = Mathf.Max(30f, GameSettings.TargetFrameRate);
         float slowFrameThreshold = 1f / (targetFrameRate * 0.87f);
@@ -203,6 +235,22 @@ sealed class AdaptiveMobileQuality : MonoBehaviour
             scaleChangeCooldown = ScaleChangeCooldown;
             ApplyRenderScale(nextRenderScale);
         }
+
+        bool minimumQualityReached = pipelineAsset.renderScale <=
+            MinimumRenderScale + 0.001f;
+        bool stillSeverelySlow = smoothedFrameTime > severeFrameThreshold;
+        fallbackEvaluationCount = minimumQualityReached && stillSeverelySlow
+            ? fallbackEvaluationCount + 1
+            : 0;
+
+        if (fallbackEvaluationCount >= FallbackEvaluationsRequired &&
+            GameSettings.TargetFrameRate > 30)
+        {
+            usingFrameRateFallback = true;
+            fallbackEvaluationCount = 0;
+            recoveryEvaluationCount = 0;
+            Application.targetFrameRate = 30;
+        }
     }
 
     void ApplyRenderScale(float renderScale)
@@ -217,11 +265,4 @@ sealed class AdaptiveMobileQuality : MonoBehaviour
             MaximumShadowDistance, qualityProgress);
     }
 
-    static bool IsMemoryConstrainedDevice()
-    {
-        int systemMemory = SystemInfo.systemMemorySize;
-        int graphicsMemory = SystemInfo.graphicsMemorySize;
-        return (systemMemory > 0 && systemMemory <= 4096) ||
-               (graphicsMemory > 0 && graphicsMemory <= 1024);
-    }
 }
